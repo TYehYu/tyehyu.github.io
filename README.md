@@ -1,1 +1,1 @@
-# tyehyu.github.io
+YUGYM 網頁發布用。這裡只放發布後的檔案，請不要在這裡修改。
