@@ -19172,8 +19172,8 @@ async function empMergeSelf(rows){
 let sb=null;
 
 
-const APP_VERSION = '261229.2107';
-const APP_VERSION_LABEL = 'v261229.2107';
+const APP_VERSION = '261229.2113';
+const APP_VERSION_LABEL = 'v261229.2113';
 const CLOUD = !!(window.YUGYM_CONFIG && window.YUGYM_CONFIG.url && window.YUGYM_CONFIG.anonKey);
 if(CLOUD){ sb = supabase.createClient(window.YUGYM_CONFIG.url, window.YUGYM_CONFIG.anonKey); }
 
@@ -30200,6 +30200,21 @@ PAGES.g_dashboard=async function(){
 
 
 
+  // Revenue view only. Never change the ticket, payment or payroll inputs.
+  const singleReview=t=>{
+    const tt=typeMap[t.ticket_type_id];
+    if(tt?.category!=='私人教練'||bkIsPtVoucherType(tt)||Number(t.sessions_total)>1||
+       t.status==='refunded'||t.installment||['gift','installment'].includes(t.sale_kind)||
+       t.source!=='purchase')return null;
+    const rows=_dayPayRowsByTk[t.id]||[], p=rows[0];
+    if(rows.length!==1||!p.id||!t.id||!t.member_id||p.member_id!==t.member_id||
+       ![1,'1'].includes(t.sessions_total)||t.payment_status!=='paid'||
+       p.source!=='purchase'||!['cash','transfer','card','split'].includes(p.payment_method)||
+       !Number.isFinite(Number(t.amount_paid))||!(Number(t.amount_paid)>0)||
+       Number(p.deal_amount)!==Number(t.amount_paid)||Number(p.list_price)!==Number(p.deal_amount)||
+       ![0,'0'].includes(p.credit_used)||/折抵|分期|退費|作廢|贈送/.test(String(p.note||'')))return 'review';
+    return 'new';
+  };
   const _saleKindOf=t=>{
     const cat=(((types||[]).find(x=>x.id===t.ticket_type_id)||{}).category)||'';
     if(cat!=='私人教練') return null;                      
@@ -30249,7 +30264,7 @@ PAGES.g_dashboard=async function(){
   const _revPayRows=[
     ..._dayTk.map(t=>({nm:(memMap[t.member_id]&&memMap[t.member_id].name)||'—', mid:t.member_id||null,
       it:(t.plan_name||'票券'), ins:tkInsOf(t,null),
-      amt:_tkDayAmt(t), tk:t.id, kind:_saleKindOf(t),
+      amt:_tkDayAmt(t), tk:t.id, kind:_saleKindOf(t), singleReview:singleReview(t),
       
 
 
@@ -56792,7 +56807,8 @@ function revKindCell(r, fullLabel=false){
 
 
 
-  let _chip=r.kind ? saleKindChip(r.tk,r.kind,fullLabel) : '';
+  let _chip=r.singleReview==='review'?'<span class="rev-kind" title="約別待核對">待核</span>':
+    r.kind ? saleKindChip(r.tk,r.singleReview||r.kind,fullLabel) : '';
   if(!_chip){
     if(r.tk && r.cls==='group') _chip=`<span class="rev-kind rev-kind-group" title="團體課">團</span>`;
     
@@ -56965,6 +56981,13 @@ function rvpAct(what, key, trigger){
   const r=revRowFind(key); if(!r) return;
   window._modalSideUntilClose=false;
   if(what==='mem'){ closeModal(); revRowGo(r.mid, r.tk?(r.cls||'pt'):'other'); return; }
+  if(what==='kind'&&r.singleReview&&isDeskLike()){
+    showModal(`<div class="modal-title">約別</div>
+      <p>${r.singleReview==='new'?'付費單堂教練課為新約，依規則不計續約獎金。':'約別待核對，請核對原票及實收紀錄。'}</p>
+      <p>獎金待核對，未變更原交易或薪資。</p>
+      <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal()">知道了</button></div>`);
+    return;
+  }
   if(what==='kind'){ openSaleKindPick(r.tk); return; }
   if(what==='att'){ openRevAttribPick(r.attKind, r.attRef); return; }
   if(what==='pay'){ openRevPayPick(r.payRef); return; }
@@ -57116,7 +57139,7 @@ function revRowPanel(key, ev){
     <span class="rvp-btn-b"><span class="rvp-btn-t">${title}</span>
       <span class="rvp-btn-s">${esc(ok?sub:why)}</span></span>
     <span class="rvp-btn-go">›</span></button>`;
-  const _kindLb=(r.kind&&typeof SALE_KIND_LB==='object'&&SALE_KIND_LB[r.kind])||'';
+  const _kindLb=r.singleReview==='review'?'約別待核對':r.singleReview==='new'?'新約':(r.kind&&typeof SALE_KIND_LB==='object'&&SALE_KIND_LB[r.kind])||'';
   const _attNm=((window._revCoachTag||{})[r.att])||'';
   
   const _payLbl=(r.pay==='現金+匯款'&&r.paySp)
@@ -57140,7 +57163,7 @@ function revRowPanel(key, ev){
   
   const actionBtns=`
       ${btn('mem',homePanel?'查看會員資料':'會員資料', r.tk?'開啟票券夾':'開啟其他消費紀錄', !!r.mid, '這一筆沒有綁定會員')}
-      ${btn('kind',homePanel?'更改約別':'約別', _kindLb||'未標示', !!(desk&&r.tk&&r.kind),
+      ${btn('kind',r.singleReview?'查看約別':homePanel?'更改約別':'約別', r.singleReview?_kindLb+' · 獎金待核對':_kindLb||'未標示', !!(desk&&r.tk&&r.kind),
             desk?'只有教練課類的票券有約別':'需要櫃檯以上權限')}
       ${btn('att',homePanel?'更改業績歸屬':'業績歸屬', _attNm||'未歸屬', !!(desk&&r.attKind&&r.attRef),
             desk?'這一筆不計入教練業績':'需要櫃檯以上權限')}
