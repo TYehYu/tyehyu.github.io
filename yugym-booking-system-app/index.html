@@ -19116,8 +19116,8 @@ async function empMergeSelf(rows){
 let sb=null;
 
 
-const APP_VERSION = '261229.0323';
-const APP_VERSION_LABEL = 'v261229.0323';
+const APP_VERSION = '261229.0325';
+const APP_VERSION_LABEL = 'v261229.0325';
 const CLOUD = !!(window.YUGYM_CONFIG && window.YUGYM_CONFIG.url && window.YUGYM_CONFIG.anonKey);
 if(CLOUD){ sb = supabase.createClient(window.YUGYM_CONFIG.url, window.YUGYM_CONFIG.anonKey); }
 
@@ -32503,7 +32503,7 @@ function dashWorkforceSection(opts){
     else if(timeToMin(s.start_time) <= effNow){ notPunched.push(s); } 
   });
   
-  const gaps = (typeof findShiftGaps==='function') ? findShiftGaps(dayShifts, dow) : [];
+  const gaps = (typeof findShiftGaps==='function') ? findShiftGaps(dayShifts, dow, date) : [];
   const gapStr = gaps.map(g=>`${minToTime(g[0])}–${minToTime(g[1])}`).join('、');
 
   
@@ -39656,8 +39656,8 @@ async function renderCoachAgenda(){
   
 
 
-  const _agGrace=bizOffHoursCanAdd()?OFFHOURS_GRACE_MIN:0;
-  const AG_END=Math.min(WTL_END, Math.max(bizCloseMin(selDate)+_agGrace, Math.ceil(_agLate/60)*60));
+  const _agBiz=bizOffHoursCanAdd()?bizStaffEndMin(selDate):bizCloseMin(selDate);
+  const AG_END=Math.min(WTL_END, Math.max(_agBiz, Math.ceil(_agLate/60)*60));
   window._agEnd=AG_END;                  
   const startH=Math.floor(AG_START/60), endH=Math.ceil(AG_END/60);
   const HOUR_H=64;                       
@@ -57802,7 +57802,7 @@ function shiftCode(start,end,dateStr){
 
 
   if(start&&end&&dateStr){
-    const bh=BUSINESS_HOURS[(parseYmd(dateStr)||new Date(TODAY)).getDay()];
+    const bh=bizHoursOf(dateStr);
     if(bh && timeToMin(start)<=timeToMin(bh[0]) && timeToMin(end)>=timeToMin(bh[1])) return '全';
   }
   return '';
@@ -57827,9 +57827,22 @@ function shiftCodeLenCls(disp){
 
 const BUSINESS_HOURS={ 0:['09:00','15:00'], 1:['09:00','22:00'], 2:['09:00','22:00'], 3:['09:00','22:00'], 4:['09:00','22:00'], 5:['09:00','22:00'], 6:['09:00','21:00'] };
 
+const BIZ_SAT_NEW_FROM='2027-01-01', BIZ_SAT_NEW=['09:00','18:00'];
+function bizHoursOf(ds){
+  const d=(typeof parseYmd==='function'&&parseYmd(ds))||new Date(TODAY);
+  if(d.getDay()===6 && ymd(d)>=BIZ_SAT_NEW_FROM) return BIZ_SAT_NEW;
+  return BUSINESS_HOURS[d.getDay()]||null;
+}
 
-function findShiftGaps(dayShifts, dow){
-  const bh=BUSINESS_HOURS[dow]; if(!bh) return [];
+function bizWeekOf(ds){
+  const w=Object.assign({},BUSINESS_HOURS);
+  if(String(ds||'').slice(0,10)>=BIZ_SAT_NEW_FROM) w[6]=BIZ_SAT_NEW;
+  return w;
+}
+
+
+function findShiftGaps(dayShifts, dow, ds){
+  const bh=ds?bizHoursOf(ds):BUSINESS_HOURS[dow]; if(!bh) return [];
   const open=timeToMin(bh[0]), close=timeToMin(bh[1]);
   const covered=dayShifts.filter(s=>s.start_time&&s.end_time&&!s.leave_type)
     .map(s=>[timeToMin(s.start_time),timeToMin(s.end_time)])
@@ -57853,7 +57866,7 @@ function monthShiftGaps(shifts, month){
     const ds=`${my}-${String(mm).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
     const dow=new Date(my,mm-1,d).getDay();
     const dayShifts=(shifts||[]).filter(s=>s.date===ds);
-    const gaps=findShiftGaps(dayShifts, dow);
+    const gaps=findShiftGaps(dayShifts, dow, ds);
     if(gaps.length) result.push({date:ds, day:d, dow, gaps});
   }
   return result;
@@ -58468,7 +58481,7 @@ async function renderShiftsTab(){
             <span style="flex-shrink:0;font-weight:600;color:var(--text);">${mm}/${g.day}（${WDx[g.dow]}）</span>
             <span style="color:#c0392b;">${g.gaps.map(([s,e])=>`${minToTime(s)}–${minToTime(e)}`).join('、')}</span>
           </div>`).join('')}</div>
-        <div style="font-size:11px;color:var(--t3);margin-top:8px;">營業時間：週一~五 09:00–22:00 · 週六 09:00–21:00 · 週日 09:00–15:00</div>
+        <div style="font-size:11px;color:var(--t3);margin-top:8px;">營業時間：週一~五 09:00–22:00 · 週六 ${bizWeekOf(month+'-01')[6].join('–')} · 週日 09:00–15:00</div>
       </div>`;
 
   
@@ -74312,14 +74325,14 @@ async function admCalHeaderHTML(){
 
 function bizCloseMin(ds){
   const d=(typeof parseYmd==='function'&&parseYmd(ds))||new Date(TODAY);
-  const bh=(typeof BUSINESS_HOURS==='object'&&BUSINESS_HOURS)?BUSINESS_HOURS[d.getDay()]:null;
+  const bh=(typeof BUSINESS_HOURS==='object'&&BUSINESS_HOURS)?bizHoursOf(ymd(d)):null;
   if(Array.isArray(bh)&&bh[1]){ try{ return timeToMin(bh[1]); }catch(_){} }
   return 22*60;   
 }
 
 function bizOpenMin(ds){
   const d=(typeof parseYmd==='function'&&parseYmd(ds))||new Date(TODAY);
-  const bh=(typeof BUSINESS_HOURS==='object'&&BUSINESS_HOURS)?BUSINESS_HOURS[d.getDay()]:null;
+  const bh=(typeof BUSINESS_HOURS==='object'&&BUSINESS_HOURS)?bizHoursOf(ymd(d)):null;
   if(Array.isArray(bh)&&bh[0]){ try{ return timeToMin(bh[0]); }catch(_){} }
   return 9*60;
 }
@@ -74373,15 +74386,21 @@ const OFFHOURS_GRACE_MIN=60;
 
 function bizOffHoursCanAdd(){ return !!(SESSION && SESSION.role && SESSION.role!=='member'); }
 
-function bizOffHoursLastStart(ds){ return bizCloseMin(ds)+OFFHOURS_GRACE_MIN-60; }
+
+function bizStaffEndMin(ds){
+  const d=(typeof parseYmd==='function'&&parseYmd(ds))||new Date(TODAY);
+  const end=bizCloseMin(ds)+OFFHOURS_GRACE_MIN;
+  return d.getDay()===6?Math.max(end,22*60):end;
+}
+function bizOffHoursLastStart(ds){ return bizStaffEndMin(ds)-60; }
 function bizOffHoursHardBlock(ds, time, dur){
   try{
     const t=String(time||'').slice(0,5); if(!t) return '';
     const st=timeToMin(t), en=st+(Number(dur)||60);
-    const open=bizOpenMin(ds), close=bizCloseMin(ds);
-    const lo=open-OFFHOURS_GRACE_MIN, hi=close+OFFHOURS_GRACE_MIN;
+    const open=bizOpenMin(ds);
+    const lo=open-OFFHOURS_GRACE_MIN, hi=bizStaffEndMin(ds);
     if(st>=lo && en<=hi) return '';
-    return `最多只能排到營業時間前後 1 小時（${bizHoursLabel(ds)}）—— 這一天能排的範圍是 `
+    return `超過這一天可以排課的範圍（營業時間 ${bizHoursLabel(ds)}）—— 能排的是 `
       + `${minToTime(lo)} 開始、${minToTime(hi)} 前下課。要再往外排請先調整營業時間。`;
   }catch(_){ return ''; }
 }
@@ -74419,7 +74438,7 @@ function bkOffHoursAsk(cat){
   return bkOffHoursSelfOnly(cat)
     ? '這個時間店裡沒有人。要排的話，請先確認有教練或櫃檯會到場幫學員開門。'
     : '確定要排嗎？排下去不會有其他阻擋，記得先跟教練確認會到場。'
-      + '（可排範圍是營業時間前後各 1 小時）';
+      + '（可排範圍以畫面提示為準）';
 }
 
 
@@ -74462,7 +74481,7 @@ function admwkSlot(e,ds){
 
 
 
-  mm=Math.max(S,Math.min(quickBookLastMin(ds),mm));
+  mm=Math.max(S,Math.min(bizHoursOf(ds)===BIZ_SAT_NEW?bizOffHoursLastStart(ds):quickBookLastMin(ds),mm));
   if(ds===ymd(TODAY)){ const n=new Date(); if(mm<n.getHours()*60+n.getMinutes()){ showToast('過去的時段不能新增預約'); return; } }
   const t=String(Math.floor(mm/60)).padStart(2,'0')+':'+(mm%60?'30':'00');
   
@@ -75216,7 +75235,7 @@ function minToTimeStr(m){ const h=Math.floor(m/60), mi=m%60; return String(h).pa
 
 function dutyAbnormalHtml(ds, dow, shifts, attendance, coachMap, today){
   const dayShifts=(shifts||[]).filter(s=>s.date===ds&&!s.leave_type);
-  const gaps=findShiftGaps(dayShifts, dow);
+  const gaps=findShiftGaps(dayShifts, dow, ds);
   let noPunchNames=[];
   if(ds<=today){
     dayShifts.forEach(s=>{
@@ -75226,7 +75245,7 @@ function dutyAbnormalHtml(ds, dow, shifts, attendance, coachMap, today){
     });
   }
   if(gaps.length===0 && noPunchNames.length===0) return '';
-  const bh=BUSINESS_HOURS[dow];
+  const bh=bizHoursOf(ds);
   const bhStr=bh?`${bh[0]}–${bh[1]}`:'—';
   let rows='';
   if(gaps.length>0){
@@ -75292,11 +75311,11 @@ function unifiedCalendar(opts){
           const att=(attendance||[]).find(a=>a.emp_id===s.emp_id&&a.date===ds);
           return !att||!att.clock_in;
         });
-        const gaps=findShiftGaps(dayShifts,dow);
+        const gaps=findShiftGaps(dayShifts,dow,ds);
         if(noPunch||gaps.length>0) abnormal=true;
       }else{
         
-        const gaps=findShiftGaps(dayShifts,dow);
+        const gaps=findShiftGaps(dayShifts,dow,ds);
         if(gaps.length>0) abnormal=true;
       }
       if(abnormal) topRight=`<span class="ucal-tr ucal-tr-warn" title="值班異常，點格子看原因">⚠</span>`;
@@ -79730,7 +79749,7 @@ async function msbProbeFree(){
 
 
 
-  const _bh=BUSINESS_HOURS[(parseYmd(s.date)||new Date(TODAY)).getDay()]||['09:00','21:00'];
+  const _bh=bizHoursOf(s.date)||['09:00','21:00'];
   const _open=timeToMin(_bh[0]), _close=timeToMin(_bh[1]);
   s.bh=_bh;
   const probes=[]; for(let m=Math.max(540,_open); m+60<=_close; m+=30) probes.push(m);
@@ -85373,7 +85392,7 @@ async function anaVenue(){
   const [my,mm]=month.split('-');
   const daysInMonth=new Date(Number(my),Number(mm),0).getDate();
   let bizHoursPerDay=13;
-  try{ if(typeof BUSINESS_HOURS==='object' && BUSINESS_HOURS){ const arr=Object.values(BUSINESS_HOURS).map(h=>Array.isArray(h)?(timeToMin(h[1])-timeToMin(h[0]))/60:0).filter(x=>x>0); if(arr.length) bizHoursPerDay=arr.reduce((a,b)=>a+b,0)/arr.length; } }catch(_){}
+  try{ if(typeof BUSINESS_HOURS==='object' && BUSINESS_HOURS){ const arr=Object.values(bizWeekOf(month+'-01')).map(h=>Array.isArray(h)?(timeToMin(h[1])-timeToMin(h[0]))/60:0).filter(x=>x>0); if(arr.length) bizHoursPerDay=arr.reduce((a,b)=>a+b,0)/arr.length; } }catch(_){}
   
   let venueCount=1;
   try{ const vs=getVenues(); if(vs.length) venueCount=vs.reduce((s,v)=>s+(v.capacity||1),0); }catch(_){}
@@ -87705,7 +87724,7 @@ PAGES.settings=async function(){
   const dowName=['日','一','二','三','四','五','六'];
   const _bhGroups=[];
   [1,2,3,4,5,6,0].forEach(d=>{
-    const bh=(typeof BUSINESS_HOURS!=='undefined'&&BUSINESS_HOURS[d])||['—','—'];
+    const bh=(typeof BUSINESS_HOURS!=='undefined'&&bizWeekOf(ymd(TODAY))[d])||['—','—'];
     const last=_bhGroups[_bhGroups.length-1];
     if(last&&last.s===bh[0]&&last.e===bh[1]) last.to=d;
     else _bhGroups.push({from:d,to:d,s:bh[0],e:bh[1]});
