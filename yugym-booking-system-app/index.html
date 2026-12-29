@@ -19116,8 +19116,8 @@ async function empMergeSelf(rows){
 let sb=null;
 
 
-const APP_VERSION = '261226.2343';
-const APP_VERSION_LABEL = 'v261226.2343';
+const APP_VERSION = '261229.0320';
+const APP_VERSION_LABEL = 'v261229.0320';
 const CLOUD = !!(window.YUGYM_CONFIG && window.YUGYM_CONFIG.url && window.YUGYM_CONFIG.anonKey);
 if(CLOUD){ sb = supabase.createClient(window.YUGYM_CONFIG.url, window.YUGYM_CONFIG.anonKey); }
 
@@ -22095,6 +22095,8 @@ function tkExtOpensOn(t, usedN){
 function tkExtWhyNot(t, today, usedN){
   if(!t) return '找不到票券';
   if(String(t.source_type||'')==='checkin_revoked') return '取消簽到，贈點已回收，不提供展延';   
+  
+  if(String(t.source||'')==='makeup') return '補課券不能展延';   
   
   if(!tkPocketNow(t).canExtend) return `${tkPocketNow(t).label||'這種票券'}不提供展延`;
   const td=today||ymd(TODAY);
@@ -28441,6 +28443,19 @@ async function _groupToggleLeave(bid,seatKey,ui,action,packed){
     showToast('讀不到這個名額，請重新開啟課卡再試'); return;
   }
   const refresh=async()=>{try{await openBookingDetail(bid);}catch(_){showToast('請重新開啟課卡查看目前名單');}};
+  
+
+  if(action==='leave'){
+    let _now=null;
+    try{ dbCacheClear(['bookings']); _now=await dbGet('bookings',bid); }catch(_){}
+    const _w=_now?grpLeaveWindow(_now):'unknown';
+    if(_w!=='open'){
+      showToast(_w==='early'?'開課前 24 小時內才能請假；現在請改用「取消此名額」。沒有任何變更。'
+        :_w==='started'?'已開課，不能請假。沒有任何變更。'
+        :'開課時間待核對，沒有請假。請洽櫃檯。', 5000);
+      await refresh(); return;
+    }
+  }
   const key=JSON.stringify([SESSION&&SESSION.id,bid,seatKey,action,packed]);
   try{
     const expected=JSON.parse(decodeURIComponent(packed));
@@ -45939,6 +45954,7 @@ async function bkCardPop(el, b, btns, acts){
         && !(b.seat_tickets && b.seat_tickets[r.sk]);
       let _canLeave=!!_noGroupTicket;
       try{ if(_slot&&_slot.t) _canLeave=tkHasMakeup(_slot.t,(_wctx&&_wctx.typeMap)||{}); }catch(_){}
+      if(_canLeave && !['open','early'].includes(grpLeaveWindow(b))) _canLeave=false;   
       let _leaveBtn='', _outOrbs='';
       
 
@@ -45953,7 +45969,7 @@ async function bkCardPop(el, b, btns, acts){
             _outOrbs += evoBtn('','',`ashSeatAct('${b.id}','leave','${r.sk}',null,'undo','${staffGroupLeaveSnapshot(b)}')`,'undo','取消請假');
           }else{
             if(_ck && _canLeave && !inHere && !A.closed)
-              _leaveBtn=`<button type="button" class="ash-mlv" onclick="event.stopPropagation();ashSeatAct('${b.id}','leave','${r.sk}',null,'leave','${staffGroupLeaveSnapshot(b)}')">請假</button>`;
+              _leaveBtn=`<button type="button" class="ash-mlv"${grpLeaveAttrs(b)} onclick="event.stopPropagation();ashSeatAct('${b.id}','leave','${r.sk}',null,'leave','${staffGroupLeaveSnapshot(b)}')">請假</button>`;
             if(A.staff && !inHere && !A.closed) _outOrbs += evoBtn('','evo-danger',`ashSeatAct('${b.id}','cancel','${r.sk}')`,'x','取消此名額');
             if(_ck && !A.calCtx && !A.closed) _outOrbs += inHere
               ? evoBtn('','evo-primary',`ashSeatAct('${b.id}','attend','${r.sk}')`,'check','取消簽到')
@@ -48597,7 +48613,7 @@ async function openBookingDetail(id, ui){
             
 
             + (inHere?'':`<button class="btn btn-ghost btn-sm" style="color:#b5372e;" onclick="groupCancelSeat('${b.id}','${sk}')">取消此名額</button>`)
-            + (inHere?'':`<button class="btn btn-ghost btn-sm" onclick="groupToggleLeave('${b.id}','${sk}',null,'leave','${staffGroupLeaveSnapshot(b)}')">請假</button>`)
+            + ((inHere||!['open','early'].includes(grpLeaveWindow(b)))?'':`<button class="btn btn-ghost btn-sm"${grpLeaveAttrs(b)} onclick="groupToggleLeave('${b.id}','${sk}',null,'leave','${staffGroupLeaveSnapshot(b)}')">請假</button>`)   
             + ((inHere||isPastD)
                 ? `<button class="btn btn-ghost btn-sm" onclick="toggleGroupAttend('${b.id}','${sk}')">${inHere?'取消簽到':'補簽'}</button>`
                 : bkAttBtnHtml(b,'btn-ghost btn-sm',`toggleGroupAttend('${b.id}','${sk}')`,'簽到'))
@@ -63884,7 +63900,7 @@ function ppRecordHtml(){
                 ${
 
 ''}
-                ${(isManagerUp()&&t.status!=='refunded'&&t.status!=='void'&&t.status!=='cancelled')?`<button class="btn btn-ghost btn-sm" style="padding:2px 10px;font-size:11px;" title="自己填天數（例如出國、受傷）；不限次數，不影響退費。主管以上才看得到" onclick="openTicketExtendMgr('${t.id}')">主管展延</button>`:''}
+                ${(isManagerUp()&&!tkIsMakeup(t)&&t.status!=='refunded'&&t.status!=='void'&&t.status!=='cancelled')?`<button class="btn btn-ghost btn-sm" style="padding:2px 10px;font-size:11px;" title="自己填天數（例如出國、受傷）；不限次數，不影響退費。主管以上才看得到" onclick="openTicketExtendMgr('${t.id}')">主管展延</button>`:''}
                 ${
 
 ''}
@@ -63935,6 +63951,7 @@ function ppRecordHtml(){
 ''}
             <div class="mck-dots2" style="margin:10px 0 2px;">${ticketTokens(t,bks,typeMap,used,null,PP.id,WAL.selfBk,null,{useDates:WAL.useDatesOf(t.id)})}${
               isDeskLike()?(()=>{ const _w=tkExtWhyNot(t,ymd(TODAY),usedOf(t));
+                if(tkIsMakeup(t)) return '';   
                 return _w
                   ? `<span class="mtk mtk-ext mtk-ext-off" title="${escH(_w)}">展延</span>`
                   : `<button type="button" class="mtk mtk-ext" title="展延一次，期限同原方案；展延後依合約不得退費" onclick="event.stopPropagation();openTicketExtend('${t.id}')">展延</button>`;
@@ -64082,7 +64099,7 @@ function ppRecordHtml(){
                 ${canExtBtn?`<button class="btn btn-ghost btn-sm pp-hist-btn" onclick="event.stopPropagation();openTicketExtend('${t.id}')" title="剩 ${Number(t.sessions_remaining)||0} 堂沒用完，可展延 ${tkPlanDays(t)} 天至 ${String(tkExtendTo(t)).replace(/-/g,'/')}">展延</button>`
                   :(canExt?`<span class="pp-hist-tag" title="剩 ${Number(t.sessions_remaining)||0} 堂沒用完，可請櫃檯展延">可展延</span>`:'')}
                 ${''}
-                ${(isManagerUp()&&!tkIsRevoked(t)&&(Number(t.sessions_remaining)||0)>0&&t.status!=='refunded'&&t.status!=='void'&&t.status!=='cancelled')?`<button class="btn btn-ghost btn-sm pp-hist-btn" onclick="event.stopPropagation();openTicketExtendMgr('${t.id}')" title="自己填天數（例如出國、受傷）；不限次數，不影響退費。主管以上才看得到">主管展延</button>`:''}
+                ${(isManagerUp()&&!tkIsRevoked(t)&&(Number(t.sessions_remaining)||0)>0&&!tkIsMakeup(t)&&t.status!=='refunded'&&t.status!=='void'&&t.status!=='cancelled')?`<button class="btn btn-ghost btn-sm pp-hist-btn" onclick="event.stopPropagation();openTicketExtendMgr('${t.id}')" title="自己填天數（例如出國、受傷）；不限次數，不影響退費。主管以上才看得到">主管展延</button>`:''}
 `;
           return `<div class="bkd-tkcard bkd-tkcard-hist${canExt?' bkd-tkcard-ext':''}">
             <div class="bkd-tkcard-head"><span class="bkd-tkcard-name">${tkNoTag(WAL.noOf(t.id))}${t.plan_name||'票券'}${shrTag}${tkExtBadge(t)}</span>
@@ -79207,6 +79224,57 @@ async function memCancelTap(id){
 
 async function memCancelBooking(id){ return cancelDeskOnlyModal(); }
 
+
+
+
+
+
+function grpLeaveWindow(b, clock=Date.now()){
+  const h=groupSeatHoursUntilTaipei(b, clock);
+  if(!Number.isFinite(h)) return 'unknown';
+  if(h<=0) return 'started';
+  if(h>24) return 'early';
+  return 'open';
+}
+function grpLeaveWindowOpen(b, clock=Date.now()){ return grpLeaveWindow(b, clock)==='open'; }
+
+
+
+
+
+
+let _grpLeaveTimer=null, _grpLeaveNextAt=Infinity;
+function grpLeaveArm(at, clock=Date.now()){
+  if(!Number.isFinite(at)) return;
+  const next=[at-24*3600000, at].filter(x=>x>clock).sort((a,b)=>a-b)[0];
+  if(next===undefined || next>=_grpLeaveNextAt) return;
+  _grpLeaveNextAt=next;
+  if(_grpLeaveTimer) clearTimeout(_grpLeaveTimer);
+  
+
+  _grpLeaveTimer=setTimeout(()=>grpLeaveTick(), Math.max(0, Math.min(next-clock, 6*3600000)));   
+}
+function grpLeaveTick(clock=Date.now()){
+  if(_grpLeaveTimer) clearTimeout(_grpLeaveTimer);   
+  _grpLeaveTimer=null; _grpLeaveNextAt=Infinity;
+  let els=[]; try{ els=[...document.querySelectorAll('[data-grpleave-at]')]; }catch(_){}
+  for(const el of els){
+    const at=Number(el.getAttribute('data-grpleave-at')), h=(at-clock)/3600000;
+    el.style.display=(Number.isFinite(h)&&h>0&&h<=24)?'':'none';
+    grpLeaveArm(at, clock);
+  }
+}
+function grpLeaveAttrs(b, clock=Date.now()){
+  const h=groupSeatHoursUntilTaipei(b, clock);
+  if(!Number.isFinite(h)) return '';
+  const at=Math.round(clock+h*3600000);
+  grpLeaveArm(at, clock);
+  return ` data-grpleave-at="${at}"`+(grpLeaveWindowOpen(b, clock)?'':' style="display:none"');
+}
+try{
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') grpLeaveTick(); });
+  window.addEventListener('pageshow',()=>grpLeaveTick());
+}catch(_){}
 function groupSeatHoursUntilTaipei(b, clock=Date.now()){
   const d=String(b&&b.date||''), t=String(b&&b.start_time||'');
   if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!/^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/.test(t)) return NaN;
