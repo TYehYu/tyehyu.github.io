@@ -19116,8 +19116,8 @@ async function empMergeSelf(rows){
 let sb=null;
 
 
-const APP_VERSION = '261229.0320';
-const APP_VERSION_LABEL = 'v261229.0320';
+const APP_VERSION = '261229.0323';
+const APP_VERSION_LABEL = 'v261229.0323';
 const CLOUD = !!(window.YUGYM_CONFIG && window.YUGYM_CONFIG.url && window.YUGYM_CONFIG.anonKey);
 if(CLOUD){ sb = supabase.createClient(window.YUGYM_CONFIG.url, window.YUGYM_CONFIG.anonKey); }
 
@@ -25069,7 +25069,7 @@ window.addEventListener('hashchange',()=>{
 
 const TIER_DEFS={
   regular: {label:'會員',   color:'#1a3a6e', bg:'#e8eef7', desc:'一般會員（未達主顧客條件）'},
-  loyal:   {label:'主顧客', color:'#8A5E28', bg:'#f5ede0', desc:'連續 3 個月完成抽獎目標（教練課 4 堂）自動升級；連續 3 個月未完成則降回會員'},
+  loyal:   {label:'主顧客', color:'#8A5E28', bg:'#f5ede0', get desc(){ return tierMonthlyStopped()?'門市主顧客（舊的每月升降級已停止，等級維持）':'連續 3 個月完成抽獎目標（教練課 4 堂）自動升級；連續 3 個月未完成則降回會員'; }},
   vip:     {label:'VIP',    color:'#7E2828', bg:'#f7e9e9', desc:'管理員手動調整'},
 };
 
@@ -25108,6 +25108,10 @@ function _tierBaseOf(m){
 
 
 const TIER_EPOCH_YM='2026-07';
+
+const TIER_MONTHLY_LAST_YM='2026-12';
+function tierMonthlyStopped(){ return ymd(TODAY).slice(0,7)>TIER_MONTHLY_LAST_YM; }
+function tierMonthlyYm(ym){ return ym>TIER_MONTHLY_LAST_YM?TIER_MONTHLY_LAST_YM:ym; }
 
 
 function tierIsVip(m){ return !!m && (m.tier_manual==='vip' || m.level==='vip'); }
@@ -25169,7 +25173,9 @@ function tierWalkOne(m, byYm, nowYm, hasM){
   
   const base=hasM ? _tierBaseOf(m) : null;
   if(base){ cur=base.ym; state=base.state; }
-  while(cur<nowYm){                        
+  const endYm=tierMonthlyYm(nowYm);
+  while(cur<endYm){                        
+    if(cur>=TIER_MONTHLY_LAST_YM) break;
     const n=(byYm&&byYm[cur])||0;          
     ok  = n>=4 ? ok+1  : 0;
     low = n<4  ? low+1 : 0;
@@ -25195,7 +25201,8 @@ function computeMemberTiers(bookings, members, tickets){
   
   
   let zs='loyal', zlow=0, zc=TIER_EPOCH_YM;
-  while(zc<nowYm){ zlow++; if(zs==='loyal'&&zlow>=3){ zs='regular'; } zc=_nextYm(zc); }
+  const zend=tierMonthlyYm(nowYm);
+  while(zc<zend){ zlow++; if(zs==='loyal'&&zlow>=3){ zs='regular'; } zc=_nextYm(zc); }
   res.__default=zs;
   return res;
 }
@@ -25206,6 +25213,7 @@ function _nextYm(ym){ let[y,m]=ym.split('-').map(Number); m++; if(m>12){m=1;y++;
 
 
 function tierDemotionWatchIds(bookings, members, tickets){
+  if(tierMonthlyStopped()) return [];
   const counts=tierCountsOf(bookings, tickets);
   const nowYm=ymd(TODAY).slice(0,7);
   const _mById={}; (members||[]).forEach(m=>{ _mById[m.id]=m; });
@@ -25235,6 +25243,7 @@ function tierDemotionWatchIds(bookings, members, tickets){
 
 
 function tierPromotionWatchIds(bookings, members, tickets){
+  if(tierMonthlyStopped()) return [];
   const counts=tierCountsOf(bookings, tickets);
   const nowYm=ymd(TODAY).slice(0,7);
   const _mById={}; (members||[]).forEach(m=>{ _mById[m.id]=m; });
@@ -30792,7 +30801,7 @@ PAGES.g_dashboard=async function(){
     
 
 
-    demote:{title:'本月即將降級名單',items:_demoteList,empty:'本月尚無即將降級的會員'},
+    demote:{title:'本月即將降級名單',items:_demoteList,empty:tierMonthlyStopped()?'每月自動降級已停止，這裡不會再列人':'本月尚無即將降級的會員'},
     invpref:{title:'待補發票資料',items:_invPrefList,empty:'近期來過的會員都有發票資料了',
       note:'這些人近 90 天有來上課，但 Email 與載具都沒有 —— 發票開出去他們收不到。收費時順手問一下，點名字就能直接填。'},
     nopunch:{title:'今日未打卡名單',items:_noPunchList,empty:'今日打卡皆正常',note:''}   
@@ -54372,7 +54381,7 @@ function memTierWatchList(kind){
   const list=((window._memTierWatch||{})[kind])||[];
   
 
-  const title={up:'本月待升級名單（已連 2 個月完成抽獎目標，本月再達 4 堂即升主顧客）',
+  const title=(tierMonthlyStopped()&&kind!=='renew')?'每月自動升降級已於 2027/1/1 停止':{up:'本月待升級名單（已連 2 個月完成抽獎目標，本月再達 4 堂即升主顧客）',
     down:'本月待降級名單（已連 2 個月未完成，本月再未達 4 堂將降回會員）',
     renew:'本月待續約名單（教練課・本月已安排最後一堂課）'}[kind]||'名單';
   
@@ -54941,17 +54950,16 @@ async function openTierModal(member_id){
   
 
   const opts=
-    row('',null,'自動判定',`依升降級規則自動計算（目前：${(TIER_DEFS[effTierAuto(m)]||{}).label||'會員'}）`,!isAdm)+
-    row('regular',TIER_DEFS.regular,'','手動調整為會員（本月起照升降級規則繼續計算）',!isAdm)+
-    row('loyal',TIER_DEFS.loyal,'','手動調整為主顧客（本月起照升降級規則繼續計算）',!isAdm)+
+    row('',null,'自動判定',`${tierMonthlyStopped()?'回到 2026 年底算出的等級':'依升降級規則自動計算'}（目前：${(TIER_DEFS[effTierAuto(m)]||{}).label||'會員'}）`,!isAdm)+
+    row('regular',TIER_DEFS.regular,'',tierMonthlyStopped()?'手動調整為會員（之後維持，不會自動升降）':'手動調整為會員（本月起照升降級規則繼續計算）',!isAdm)+
+    row('loyal',TIER_DEFS.loyal,'',tierMonthlyStopped()?'手動調整為主顧客（之後維持，不會自動升降）':'手動調整為主顧客（本月起照升降級規則繼續計算）',!isAdm)+
     row('vip',TIER_DEFS.vip,'','鎖定 VIP（不受升降級規則影響）',!isAdm);
   showModal(`<div class="modal-title">調整等級 · ${m.name}</div>
     ${
 ''}
     <ul class="mk-pts" style="margin:0 0 12px;">
-      <li>每月教練課（含友善）滿 <b>4 堂</b>＝達標，上課的人與買票的人都算</li>
-      <li>連 3 個月達標升主顧客、連 3 個月未達標降回會員</li>
-      ${isAdm?'<li>手動調整後從本月起照規則繼續算；VIP 鎖定不升降</li>':'<li><b>等級的手動調整僅限管理員帳號</b></li>'}
+      ${tierMonthlyStopped()?'<li>舊的每月升降級已於 2027/1/1 停止，每個人維持 2026 年底的等級</li>':'<li>每月教練課（含友善）滿 <b>4 堂</b>＝達標，上課的人與買票的人都算</li><li>連 3 個月達標升主顧客、連 3 個月未達標降回會員</li>'}
+      ${isAdm?(tierMonthlyStopped()?'<li>手動調整後就維持那個等級；VIP 鎖定不升降</li>':'<li>手動調整後從本月起照規則繼續算；VIP 鎖定不升降</li>'):'<li><b>等級的手動調整僅限管理員帳號</b></li>'}
     </ul>
     ${opts}
     <div class="modal-foot"><button class="btn btn-ghost" onclick="${PP.id===member_id?'closeModal()':`openMemberDetail('${member_id}')`}">返回</button>${isAdm?`<button class="btn btn-green" onclick="saveTier('${member_id}')">儲存等級</button>`:''}</div>`);
@@ -54969,7 +54977,7 @@ async function saveTier(member_id){
   }
   await dbPut('members',m);
   closeModal();showToast(sel&&sel.value
-    ? (sel.value==='vip' ? '已鎖定為 VIP' : '等級已調整為「'+((TIER_DEFS[sel.value]||{}).label)+'」，本月起照升降級規則繼續計算')
+    ? (sel.value==='vip' ? '已鎖定為 VIP' : '等級已調整為「'+((TIER_DEFS[sel.value]||{}).label)+(tierMonthlyStopped()?'」':'」，本月起照升降級規則繼續計算'))
     : '已恢復自動判定');
   if(await ppRefreshIfOpen(member_id)) return;
   navTo(CUR_PAGE); 
@@ -82837,7 +82845,7 @@ function memTierInfo(me,bookings,tickets){
 
   const man=(me.tier_manual==='vip')?'vip':null;
   return { state:man||((me.level==='vip')?'vip':r.state), ok:r.ok, low:r.low,
-           now:byYm[nowYm]||0, manual:!!man };
+           now:byYm[nowYm]||0, manual:!!man, stopped:tierMonthlyStopped() };
 }
 
 function memTierBlock(ti, usableCount){
@@ -82850,7 +82858,9 @@ function memTierBlock(ti, usableCount){
   
   const prog=n=>`<span class="mtc-prog"><i style="width:${Math.round(Math.min(n,3)/3*100)}%;"></i></span>`;
   let status='';
-  if(ti.manual){
+  if(ti.stopped){
+    status=`<div class="mtc-status">等級維持目前狀態，不會依每月堂數自動升降。</div>`;
+  }else if(ti.manual){
     status=`<div class="mtc-status">等級由門市設定，不受自動升降級規則影響。</div>`;
   }else if(ti.state==='vip'){
     status=`<div class="mtc-status">VIP 為門市認定，不受升降級規則影響。</div>`;
@@ -82865,10 +82875,10 @@ function memTierBlock(ti, usableCount){
   }
   return `<div class="mem-tier-card">
     <div class="mtc-row1"><span class="tag" style="background:${d.bg};color:${d.color};font-size:13px;padding:4px 12px;">${d.label}</span><span class="mtc-sub">${sub}</span></div>
-    ${nowLine}
+    ${ti.stopped?'':nowLine}
     ${status}
     ${''}
-    <details class="mtc-rules"><summary>升降級規則</summary>
+    <details class="mtc-rules"${ti.stopped?' style="display:none"':''}><summary>升降級規則</summary>
       <div>・每月教練課簽到滿 <b>4 堂</b>＝當月達標</div>
       <div>・「會員」連續 <b>3 個月達標</b> → 升「主顧客」</div>
       <div>・「主顧客」連續 <b>3 個月未達標</b> → 調回「會員」</div>
@@ -82893,7 +82903,9 @@ function memTierBlockV2(ti, usableCount){
   const d=TIER_DEFS[ti.state]||TIER_DEFS.regular;
   const now=Math.min(ti.now,4);
   let bars='', note='';
-  if(ti.manual||ti.state==='vip'){
+  if(ti.stopped){
+    note=`<div class="mtc-status">等級維持目前狀態，不會依每月堂數自動升降。</div>`;
+  }else if(ti.manual||ti.state==='vip'){
     note=`<div class="mtc-status">${ti.manual?'等級由門市設定，不受自動升降級規則影響。':'VIP 為門市認定，不受升降級規則影響。'}</div>`;
   }else if(ti.state==='regular'){
     
@@ -82932,7 +82944,7 @@ function memTierBlockV2(ti, usableCount){
     </div>
     ${bars?`<div class="mtc-bars">${bars}</div>`:''}
     ${note}
-    <details class="mtc-rules"><summary>升降級規則</summary>
+    <details class="mtc-rules"${ti.stopped?' style="display:none"':''}><summary>升降級規則</summary>
       <div>・一條進度表＝一個月，四個刻度＝該月的教練課簽到堂數（滿 <b>4 堂</b>＝當月達標）</div>
       <div>・「會員」<b>連續 3 個月</b>都填滿 → 升「主顧客」</div>
       <div>・「主顧客」<b>連續 3 個月</b>沒填滿 → 調回「會員」</div>
@@ -82968,8 +82980,8 @@ function openLoyalPerks(){
            <div class="mh2p-lock-ic">🔒</div>
            <div class="mh2p-lock-t">升級主顧客後就看得到</div>
            <div class="mh2p-lock-s">主顧客有專屬的課程方案（教練課與友善課都有更好的單堂價、可分三期、彈性預約）。<br>
-             每月教練課簽到滿 <b>4 堂</b>＝當月達標，連續 <b>3 個月</b>達標就升級。</div>
-           <div class="mh2p-lock-go">再撐一下，就快到了 💪</div>
+             ${tierMonthlyStopped()?'想了解的話，直接問櫃檯或你的教練就可以。':'每月教練課簽到滿 <b>4 堂</b>＝當月達標，連續 <b>3 個月</b>達標就升級。'}</div>
+           ${tierMonthlyStopped()?'':'<div class="mh2p-lock-go">再撐一下，就快到了 💪</div>'}
          </div>`}
     <div class="modal-foot mh2-foot one"><button class="btn btn-ghost" onclick="closeModal()">關閉</button></div>`);
 }
