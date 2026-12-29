@@ -8693,6 +8693,10 @@ body.wp-dragging-on .wp-item{cursor:grabbing;}
 .bn-item .bn-lb{font-size:14px;font-weight:600;letter-spacing:0.08em;}
 .bn-item{padding:12px 2px;}
 .bn-item.active{color:var(--green);}
+.bn-item.bn-ph-only{display:none;}
+@media (max-width:600px) and (hover:none) and (pointer:coarse),(orientation:portrait) and (max-width:1024px) and (hover:none) and (pointer:coarse),(orientation:landscape) and (max-height:520px) and (hover:none) and (pointer:coarse){
+  .bn-item.bn-ph-only{display:flex;}
+}
 .bn-item .bn-badge{position:absolute;top:2px;right:calc(50% - 18px);min-width:7px;height:7px;border-radius:5px;background:#c0392b;}
 .punch-fab{position:fixed;right:18px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:95;width:60px;height:60px;border-radius:50%;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-family:inherit;color:#fff;background:var(--green);box-shadow:0 6px 20px rgba(0,61,50,0.32);transition:box-shadow .2s,background .2s;touch-action:none;}
 .role-coach .punch-fab{display:none !important;} 
@@ -14062,6 +14066,20 @@ body.mc-mode .ver-up{left:calc(232px + 20px);}
 .admh-sticky.stuck .admh-wkdays .msb-date{padding:8px 0 7px;}
 
 .admh-div{height:1px;background:var(--bd);margin:6px 2px 10px;}
+.admh-g6{display:none;flex-direction:column;gap:8px;margin:0 2px;}
+@media (max-width:600px) and (hover:none) and (pointer:coarse),(orientation:portrait) and (max-width:1024px) and (hover:none) and (pointer:coarse),(orientation:landscape) and (max-height:520px) and (hover:none) and (pointer:coarse){ .admh-g6{display:flex;} }
+.admh-g6-np{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border:0;border-radius:12px;
+  background:var(--home-cancel-bg);color:var(--home-cancel-ink);font:inherit;text-align:left;cursor:pointer;}
+.admh-g6-np b{font-size:15px;font-weight:800;white-space:nowrap;}
+.admh-g6-np span{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.admh-g6-np i{font-style:normal;font-size:13px;font-weight:700;white-space:nowrap;}
+.admh-g6-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.admh-g6-c{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:56px;min-width:0;
+  padding:8px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--home-surface);color:var(--home-ink);
+  font:inherit;text-align:left;cursor:pointer;}
+.admh-g6-c.has{border-left:3px solid var(--home-gold);}
+.admh-g6-c span{font-size:12.5px;color:var(--home-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+.admh-g6-c b{font-size:22px;font-weight:800;line-height:1.1;font-family:var(--num);}
 
 .admcal-sticky .admh{margin:0;}
 .admcal-modes{display:flex;gap:10px;margin-top:8px;padding:0 2px 2px;align-items:stretch;}
@@ -14098,6 +14116,15 @@ body.mc-mode .ver-up{left:calc(232px + 20px);}
 
 .admh-kpi.admh-rev-lb{align-self:stretch;justify-content:flex-start;}
 .admh-rev-amt{font-size:17px;}
+@media (max-width:374px) and (hover:none) and (pointer:coarse){
+  .admh.home-visual-mobile .admh-bigrow{flex-wrap:wrap;row-gap:8px;}
+  .admh.home-visual-mobile .admh-bigdate{flex:1 1 100%;}
+  .admh.home-visual-mobile .admh-dsep{display:none;}
+  .admh.home-visual-mobile .admh-kpis{flex:1 1 100%;min-width:0;display:grid;grid-template-columns:1fr 1fr;column-gap:14px;row-gap:4px;align-items:baseline;padding-bottom:2px;}
+  .admh.home-visual-mobile .admh-kpi{min-width:0;justify-content:space-between;}
+  .admh.home-visual-mobile .admh-kpi.admh-rev-lb{align-self:baseline;justify-content:flex-start;}
+  .admh.home-visual-mobile .admh-kpi.admh-rev:not(.admh-rev-lb){justify-content:flex-end;}
+}
 .mstat-top{font-size:12px;color:var(--t2);font-family:var(--num),inherit;margin:-2px 0 4px;text-align:center;}
 .mstat-gold{color:var(--gold-d,#9a7344);font-family:var(--num),inherit;}
 .admh-dside span{white-space:nowrap;}
@@ -19116,8 +19143,8 @@ async function empMergeSelf(rows){
 let sb=null;
 
 
-const APP_VERSION = '261229.1825';
-const APP_VERSION_LABEL = 'v261229.1825';
+const APP_VERSION = '261229.1827';
+const APP_VERSION_LABEL = 'v261229.1827';
 const CLOUD = !!(window.YUGYM_CONFIG && window.YUGYM_CONFIG.url && window.YUGYM_CONFIG.anonKey);
 if(CLOUD){ sb = supabase.createClient(window.YUGYM_CONFIG.url, window.YUGYM_CONFIG.anonKey); }
 
@@ -24385,6 +24412,7 @@ const BN_ICONS={
   
   mem_training:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5M7 7.5v9M17 7.5v9M20 9.5v5M7 12h10"/></svg>',
   mem_notifications:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.5a6 6 0 0 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14.5 18 8.5"/><path d="M10.5 19a2 2 0 0 0 3 0"/></svg>',
+  members:NAV2_ICONS.g_member,
 };
 
 const COACH_BOTTOM_NAV=[
@@ -24430,6 +24458,7 @@ const ADMIN_BOTTOM_NAV=[
   {key:'g_dashboard', label:'首頁'},   
   {key:'calendar',   label:'行事曆'},
   {key:'dashboard',  label:'報表'},
+  {key:'members',    label:'會員', ph:true},
   
 
   {key:'coach_plans', label:'訓練方案'},
@@ -24548,8 +24577,8 @@ function buildBottomNav(){
         <span class="bn-center-lb" id="bn-punch-lb">上班</span>
       </div>`;
     }
-    const clickAction = n.key==='more_menu' ? 'openMoreMenu()' : `navTo('${n.key}')`;
-    return `<button class="bn-item" data-key="${n.key}" onclick="${clickAction}">
+    const clickAction = n.key==='more_menu' ? 'openMoreMenu()' : (n.key==='members' ? `navTo('members','g_member')` : `navTo('${n.key}')`);
+    return `<button class="bn-item${n.ph?' bn-ph-only':''}" data-key="${n.key}" onclick="${clickAction}">
        <span class="bn-ic">${BN_ICONS[n.key]||''}</span>
        <span class="bn-lb">${n.label}</span>
        <span class="bn-badge" data-bnbadge="${n.key}" style="display:none;"></span>
@@ -31026,6 +31055,14 @@ PAGES.g_dashboard=async function(){
           </div>
         </div>
         <div class="admh-div"></div>
+        <div class="admh-g6">
+          ${(date===today&&_noPunchList.length)?`<button class="admh-g6-np" onclick="openTodoList('nopunch')">
+            <b>未打卡 ${_noPunchList.length} 位</b><span>${_noPunchList.map(x=>escH(x.name)).join('、')}</span><i>查看 ›</i></button>`:''}
+          <div class="admh-g6-two">
+            <button class="admh-g6-c${_signByTime.length?' has':''}" onclick="openTodoList('sign')"><span>${_signDayLb}</span><b>${_signByTime.length}</b></button>
+            <button class="admh-g6-c${_demoteNames.length?' has':''}" onclick="openTodoList('demote')"><span>即將降級名單</span><b>${_demoteNames.length}</b></button>
+          </div>
+        </div>
         ${''}
         <div class="a2-week">
           <button class="a2-wnav" title="上一週" onclick="admWeekShift(-1)">‹</button>
@@ -73864,7 +73901,10 @@ function admh2Mount(shiftFn){
 
 
 
-    const h=Math.max(240, Math.round(window.innerHeight - docTop - navH - 16 - barH));
+    const _g6=body.closest('.admh2')&&body.closest('.admh2').querySelector('.admh-g6');
+    const _g6r=_g6?_g6.getBoundingClientRect().height:0;
+    const _g6h=_g6r?Math.round(_g6r+10):0;
+    const h=Math.max(240, Math.round(window.innerHeight - docTop - navH - 16 - barH + _g6h));
     body.style.height=h+'px';
     
 
