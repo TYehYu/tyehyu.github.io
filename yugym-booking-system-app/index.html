@@ -19116,8 +19116,8 @@ async function empMergeSelf(rows){
 let sb=null;
 
 
-const APP_VERSION = '261229.1635';
-const APP_VERSION_LABEL = 'v261229.1635';
+const APP_VERSION = '261229.1825';
+const APP_VERSION_LABEL = 'v261229.1825';
 const CLOUD = !!(window.YUGYM_CONFIG && window.YUGYM_CONFIG.url && window.YUGYM_CONFIG.anonKey);
 if(CLOUD){ sb = supabase.createClient(window.YUGYM_CONFIG.url, window.YUGYM_CONFIG.anonKey); }
 
@@ -24253,10 +24253,10 @@ function renderLeftSidebar(groups){
     </button>
     <button type="button" class="mc-tbtn" id="mc-refresh" title="更新畫面（重新抓取最新資料）"
             onclick="dashManualRefresh()">${RF_ICON}<span class="e3-tb-lb">更新</span></button>
-    <div class="mc-acct" id="mc-acct" onclick="toggleAcctMenu(event)" title="${nm}（${roleLbl}）">
+    <div class="mc-acct" id="mc-acct" onclick="toggleAcctMenu(event)" title="${escH(nm)}（${roleLbl}）">
       <button type="button" class="e3-icon-btn" aria-label="帳號選單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#e3-circle-user"/></svg></button>
       <span class="mc-acct-info">
-        <span class="mc-acct-name">${nm}</span>
+        <span class="mc-acct-name">${escH(nm)}</span>
         <span class="mc-acct-role">${roleLbl}</span>
       <span class="mc-acct-version" id="mc-brand-ver" title="目前載入的版本">v${APP_VERSION}</span>
       </span>
@@ -25860,7 +25860,7 @@ function renderGreetBar(){
   bar.style.display='';
   
   const gi=document.getElementById('tb-greet-inline');
-  if(gi) gi.innerHTML=`<span class="tgi-lead">${g.lead}</span><span class="tgi-name">${g.name}</span>`;
+  if(gi) gi.innerHTML=`<span class="tgi-lead">${g.lead}</span><span class="tgi-name">${escH(g.name)}</span>`;
   
   let actions='';
   if(SESSION.role==='member'){
@@ -25895,7 +25895,7 @@ function renderButler(){
   }
   const role = SESSION.role==='member' ? 'member' : 'staff';
   const g = greetingMsg(role, SESSION.name); 
-  const hi = `${g.lead}${g.name?('，'+g.name):''}`;
+  const hi = `${g.lead}${g.name?('，'+escH(g.name)):''}`;
   const rem = window._butlerReminder || null;
   let line = (rem && rem.line) ? rem.line : (g.msg||'');
   if(rem && rem.todo){ line = line ? (line + '　·　' + rem.todo) : rem.todo; }
@@ -30949,7 +30949,7 @@ PAGES.g_dashboard=async function(){
         </div>
         <div class="a2-side">
           <span class="a2-time">${b.start_time}</span>
-          <span class="a2-coach">${_lvTag}${_cnm?`<span class="a2-cnm">${_cnm}</span>`:''}</span>
+          <span class="a2-coach">${_lvTag}${_cnm?`<span class="a2-cnm">${escH(_cnm)}</span>`:''}</span>
         </div>
       </div>`;
       return `<div class="admh-card${done?' admh-done':''}" style="--admh-c:${col};" onclick="admhCardTap(event,'${b.id}')">
@@ -30973,7 +30973,7 @@ PAGES.g_dashboard=async function(){
         .map(c=>{
           const on=_cSel===c.id;
           const cc=(typeof coachTagColor==='function')?coachTagColor(c.id):{bg:'#2b2926',fg:'#F4F1E8'};
-          return `<button class="admh-chip" style="background:${cc.bg};border-color:${on?'#1a1a1a':cc.bg};color:${cc.fg};" onclick="admhPickCoach('${c.id}')">${(typeof coachDisp==='function'?coachDisp(c):c.name)||''}<span class="admh-chip-n">${_activeC[c.id]}</span></button>`;
+          return `<button class="admh-chip" style="background:${cc.bg};border-color:${on?'#1a1a1a':cc.bg};color:${cc.fg};" onclick="admhPickCoach('${c.id}')">${escH((typeof coachDisp==='function'?coachDisp(c):c.name)||'')}<span class="admh-chip-n">${_activeC[c.id]}</span></button>`;
         })).join('');
     const _mon=heroWeekMonday(date);
     let _wkBtns='';
@@ -32172,14 +32172,15 @@ function dutyClockPath(seg){
 
 
 function dutyRingHTML(name, att, shift, nowMinV, isToday, closedWhy){
+  const nmH=escH(name);
   
 
   if(att && att._presence){
     if(att.has_in){
-      return `<div class="duty-ring dr-cup ${att.has_out?'dr-done':'dr-live'}" title="${name}｜${att.has_out?'已下班':'已到班'}（僅顯示到班狀態）">
+      return `<div class="duty-ring dr-cup ${att.has_out?'dr-done':'dr-live'}" title="${nmH}｜${att.has_out?'已下班':'已到班'}（僅顯示到班狀態）">
       <div class="dr-wrap"><svg viewBox="0 0 64 64"><circle class="dr-cup-track" cx="32" cy="32" r="26"/><circle class="dr-cup-rim" cx="32" cy="32" r="26"/></svg>
         <div class="dr-center">${att.has_out?'✓':'●'}</div></div>
-      <div class="dr-name">${name}</div><div class="dr-time">${att.has_out?'已下班':'已到班'}</div></div>`;
+      <div class="dr-name">${nmH}</div><div class="dr-time">${att.has_out?'已下班':'已到班'}</div></div>`;
     }
     att=null;
   }
@@ -32198,10 +32199,10 @@ function dutyRingHTML(name, att, shift, nowMinV, isToday, closedWhy){
         </svg>
         <div class="dr-center dr-center-wait">停</div>
       </div>
-      <div class="dr-name">${name}</div>
+      <div class="dr-name">${nmH}</div>
       <div class="dr-time">停班</div>
     </div>`;
-    return `<div class="duty-ring dr-cup dr-empty${late?' dr-late':''}" title="${name}｜${rng}｜${late?'已過上班時間仍未打卡':'尚未打卡'}">
+    return `<div class="duty-ring dr-cup dr-empty${late?' dr-late':''}" title="${nmH}｜${rng}｜${late?'已過上班時間仍未打卡':'尚未打卡'}">
       <div class="dr-wrap">
         <svg viewBox="0 0 64 64">
           <circle class="dr-cup-track" cx="32" cy="32" r="26"/>
@@ -32210,7 +32211,7 @@ function dutyRingHTML(name, att, shift, nowMinV, isToday, closedWhy){
         </svg>
         <div class="dr-center dr-center-wait">${late?'!':'—'}</div>
       </div>
-      <div class="dr-name">${name}</div>
+      <div class="dr-name">${nmH}</div>
       <div class="dr-time">${late?'未打卡':rng}</div>
     </div>`;
   }
@@ -32272,7 +32273,7 @@ function dutyRingHTML(name, att, shift, nowMinV, isToday, closedWhy){
   const _canProxy=!!(isToday && att && att.id
     && SESSION && SESSION.role==='admin');
   return `<div class="duty-ring dr-cup${done?' dr-done':' dr-live'}${_canProxy?' dr-proxy':''}" style="--dcc:${ringC};"${
-    _canProxy?` role="button" tabindex="0" onclick="dutyPunchOutAsk('${att.id}')"`:''} title="${name}｜${inLabel}–${att.clock_out||'值班中'}｜${hrs}h／目標 ${(targetMin/60).toFixed(1)}h（${seg}/60 格）${_early?`　·　提早打卡 ${att.clock_in}，自班表 ${shift.start_time} 起算`:''}${_canProxy?(done?'　·　點一下可修正打卡時間':'　·　點一下可代打下班卡'):''}">
+    _canProxy?` role="button" tabindex="0" onclick="dutyPunchOutAsk('${att.id}')"`:''} title="${nmH}｜${inLabel}–${att.clock_out||'值班中'}｜${hrs}h／目標 ${(targetMin/60).toFixed(1)}h（${seg}/60 格）${_early?`　·　提早打卡 ${att.clock_in}，自班表 ${shift.start_time} 起算`:''}${_canProxy?(done?'　·　點一下可修正打卡時間':'　·　點一下可代打下班卡'):''}">
     <div class="dr-wrap">
       <svg viewBox="0 0 64 64">
         <circle class="dr-cup-track" cx="32" cy="32" r="26"/>
@@ -32285,7 +32286,7 @@ function dutyRingHTML(name, att, shift, nowMinV, isToday, closedWhy){
       </svg>
       ${center}
     </div>
-    <div class="dr-name">${name}</div>
+    <div class="dr-name">${nmH}</div>
     ${
 ''}
     ${(shift&&shift.start_time&&shift.end_time)
@@ -74770,7 +74771,7 @@ async function coachHomeV2(){
       </div>
       <div class="a2-side">
         <span class="a2-time">${b.start_time}</span>
-        <span class="a2-coach">${_lvTag}${_cnm?`<span class="a2-cnm">${_cnm}</span>`:''}</span>
+        <span class="a2-coach">${_lvTag}${_cnm?`<span class="a2-cnm">${escH(_cnm)}</span>`:''}</span>
       </div>
       ${_tlOk?`<div class="a2-tlcol"><button type="button" class="a2-tlbtn${_tlHas?' on':''}"
         title="${_tlHas?'已經記過訓練，點開可以繼續加':'記今天的訓練課表'}"
@@ -77751,7 +77752,7 @@ function memh2HTML(o){
       </div>
       <div class="a2-side">
         <span class="a2-time">${b.start_time}</span>
-        <span class="a2-coach">${_cnm?`<span class="a2-cnm">${_cnm}</span>`:''}</span>
+        <span class="a2-coach">${_cnm?`<span class="a2-cnm">${escH(_cnm)}</span>`:''}</span>
       </div>
     </div>`;
   }).join('');
