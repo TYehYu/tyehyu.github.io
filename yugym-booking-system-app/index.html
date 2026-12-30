@@ -19025,6 +19025,22 @@ html body .ycl-design[data-d03-calendar] .yslot-compact .yslot-c-head>.yslot-pre
   #mem-selfbar.mh2-sb-ph .mh2-sbrow{margin-top:8px;padding:10px 8px;background:#F7F5EE;border-radius:4px;}
 }
 </style>
+<style id="m-member-tickets-261229">
+@media (max-width:600px) and (hover:none) and (pointer:coarse),(orientation:portrait) and (max-width:1024px) and (hover:none) and (pointer:coarse),(orientation:landscape) and (max-height:520px) and (hover:none) and (pointer:coarse){
+  .mtk-sum{background:#FBFAF6;border:1px solid #E3DCCB;border-radius:8px;padding:14px 16px;margin:2px 0 12px;}
+  .mtk-sum-h{font-size:12.5px;color:#5C6255;letter-spacing:.02em;margin-bottom:4px;}
+  .mtk-sum-main{display:flex;align-items:baseline;gap:6px;color:#2E332B;}
+  .mtk-sum-main .mtk-sum-k{font-size:14px;color:#5C6255;}
+  .mtk-sum-main b{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1;}
+  .mtk-sum-main i{font-style:normal;font-size:14px;color:#5C6255;}
+  .mtk-sum-main .mtk-sum-dot{color:#B9B09C;margin:0 2px;}
+  .mtk-sum-none{font-size:14.5px;color:#5C6255;}
+  .mtk-sum-pend{margin-top:6px;font-size:13.5px;color:#5C6255;line-height:1.6;}
+  .mck-badge.mck-badge-pend{background:#EDE8DC;color:#5C6255;}
+  .mtk-links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:20px 0 8px;}
+  .mtk-links button{min-height:44px;padding:0 6px;border:0;background:none;font:inherit;font-size:13.5px;color:#33523F;text-decoration:underline;text-underline-offset:3px;}
+}
+</style>
 </head>
 <body>
 
@@ -19335,8 +19351,8 @@ async function empMergeSelf(rows){
 let sb=null;
 
 
-const APP_VERSION = '261230.0901';
-const APP_VERSION_LABEL = 'v261230.0901';
+const APP_VERSION = '261230.0911';
+const APP_VERSION_LABEL = 'v261230.0911';
 const CLOUD = !!(window.YUGYM_CONFIG && window.YUGYM_CONFIG.url && window.YUGYM_CONFIG.anonKey);
 if(CLOUD){ sb = supabase.createClient(window.YUGYM_CONFIG.url, window.YUGYM_CONFIG.anonKey); }
 
@@ -83509,7 +83525,8 @@ function toggleMcCard(id){ _mcOpen[id]=!_mcOpen[id]; renderMemTickets(); }
 let _memTkData=null;
 PAGES.mem_tickets=async function(){
   memSignBannerCheck();   
-  const[tickets,types,logs,bookings,contracts,_me]=await Promise.all([dbGetAll('member_tickets'),dbGetAll('ticket_types'),dbGetAll('ticket_logs').catch(()=>[]),dbGetAll('bookings').catch(()=>[]),dbGetAll('contracts').catch(()=>[]),dbGet('members',SESSION.id).catch(()=>null)]);
+  let _mtkRdFail=false;
+  const[tickets,types,logs,bookings,contracts,_me]=await Promise.all([dbGetAll('member_tickets'),dbGetAll('ticket_types'),dbGetAll('ticket_logs').catch(()=>{ _mtkRdFail=true; return []; }),dbGetAll('bookings').catch(()=>{ _mtkRdFail=true; return []; }),dbGetAll('contracts').catch(()=>[]),dbGet('members',SESSION.id).catch(()=>null)]);
   window._memContracts=(contracts||[]).filter(c=>c.member_id===SESSION.id);   
   window._ctByTicket=Object.fromEntries(window._memContracts.filter(c=>c.ticket_id).map(c=>[c.ticket_id,c.id]));   
   
@@ -83549,7 +83566,7 @@ PAGES.mem_tickets=async function(){
     .map(t=>{ const owner=Object.keys(t.partners).find(k=>String(t.partners[k])===_me2)||'';
       return Object.assign({}, t, {_ptWho:owner}); });
   if(partnerTks.length){ try{ await partnerDirectory(); }catch(_){} }
-  _memTkData={mine,typeMap,logs,WAL,partnerTks,bookings,tier:memTierInfo(_me,bookings,tickets),credit:creditOf(_me)};
+  _memTkData={mine,typeMap,logs,WAL,partnerTks,bookings,tier:memTierInfo(_me,bookings,tickets),credit:creditOf(_me),rdFail:_mtkRdFail};
   renderMemTickets();
 };
 
@@ -83713,6 +83730,20 @@ function openLoyalPerks(){
 
 
 
+function mtkPhOn(){ try{ return isMobileLayout() && window.matchMedia('(max-width:600px) and (hover:none) and (pointer:coarse),(orientation:portrait) and (max-width:1024px) and (hover:none) and (pointer:coarse),(orientation:landscape) and (max-height:520px) and (hover:none) and (pointer:coarse)').matches; }catch(_){ return false; } }
+function mtkTierRules(){
+  if(typeof tierMonthlyStopped==='function' && tierMonthlyStopped()){
+    showModal(`<div class="modal-title">會員等級</div>
+      <div class="mh2-rule" style="line-height:1.9;">舊的每月升降級已於 2027/1/1 停止，每個人維持 2026 年底的等級。<br>想了解的話，直接問櫃檯或你的教練就可以。</div>
+      <div class="modal-foot mh2-foot one"><button class="btn btn-ghost" onclick="closeModal()">關閉</button></div>`);
+    return;
+  }
+  showModal(`<div class="modal-title">升降級規則</div>
+    <div class="mh2-rule" style="line-height:1.9;">・一條進度表＝一個月，四個刻度＝該月的教練課簽到堂數（滿 <b>4 堂</b>＝當月達標）<br>
+      ・「會員」<b>連續 3 個月</b>都填滿 → 升「主顧客」<br>
+      ・「主顧客」<b>連續 3 個月</b>沒填滿 → 調回「會員」</div>
+    <div class="modal-foot mh2-foot one"><button class="btn btn-ghost" onclick="closeModal()">關閉</button></div>`);
+}
 const MTK_TABS=[['pt','教練課'],['group','團體課'],['self','自主訓練'],['voucher','折扣券'],['massage','運動按摩']];
 function mtkKindOf(t,typeMap){
   const c=(typeof tkClass5==='function')?tkClass5(t,typeMap):'pt';
@@ -83747,6 +83778,9 @@ function renderMemTickets(){
     : mine.filter(t=>!isSelfPtTicket(t,typeMap)&&!isVoucherTk(t));
   const usable=courseTks.filter(isLive)
     .sort((a,b)=>(a.expire_date||'9999-99-99').localeCompare(b.expire_date||'9999-99-99'));   
+  const _mph=mtkV2 && (typeof mtkPhOn==='function') && mtkPhOn();
+  const _tkNy=t=>!!(t && t.start_date && String(t.start_date).slice(0,10)>today);
+  if(_mph) usable.sort((a,b)=>(_tkNy(a)?1:0)-(_tkNy(b)?1:0));
   const inactive=courseTks.filter(t=>!isLive(t))
     .sort((a,b)=>{
       
@@ -83817,6 +83851,7 @@ function renderMemTickets(){
       const _dates=_ex ? `${_st?_st.replace(/-/g,'/'):'—'} ～ ${_ex.replace(/-/g,'/')}` : fmtExpire(null,t);
       const _tag=dim?`<span class="mck-badge">${tkIsRevoked(t)?'已回收':((t.status==='expired'||(t.expire_date&&t.expire_date<today))?'已到期':'已使用完')}</span>`
                    :(soon?`<span class="mck-badge mck-badge-warn">${days} 天後到期</span>`:'');
+      const _pendTag=(_mph && !dim && !pt && _tkNy(t))?`<span class="mck-badge mck-badge-pend">待啟用・${Number(_st.slice(5,7))}/${Number(_st.slice(8,10))} 起</span>`:'';
       return `<div class="mck-card mck-v2 mck-${color}${dim?' mck-dim':''}${pt?' mck-ptk':''}">
         ${pt?`<span class="tkwm" title="${escH(pt.who?pt.who+' 的票券':'同行')}：一起上課，不扣你的堂數">同行</span>`:''}
         <div class="mck-head">
@@ -83842,7 +83877,7 @@ function renderMemTickets(){
 ''}
           ${tkExtLineHTML(t, logs)}${tkRevokedNoteHtml(t)}
           <div class="mck-v2-foot">
-            <span class="mck-v2-left">${_tag}${tkExtBadge(t)}${(window._ctByTicket&&window._ctByTicket[t.id])?`<button class="btn btn-ghost btn-sm" style="font-size:11px;padding:3px 10px;" onclick="event.stopPropagation();openContractView('${window._ctByTicket[t.id]}')">合約</button>`:''}</span>
+            <span class="mck-v2-left">${_tag}${tkExtBadge(t)}${_pendTag}${(window._ctByTicket&&window._ctByTicket[t.id])?`<button class="btn btn-ghost btn-sm" style="font-size:11px;padding:3px 10px;" onclick="event.stopPropagation();openContractView('${window._ctByTicket[t.id]}')">合約</button>`:''}</span>
             <span class="mck-v2-dates">${_dates}</span>
           </div>
           ${(!t.expire_date && t.valid_days && !t.activated_at)?`<div class="mck-notyet">使用期限自<b>第一次實際簽到的課程</b>起算 ${t.valid_days} 天（含當天）；排課或取消都不會開始倒數。</div>`:''}
@@ -83946,6 +83981,67 @@ function renderMemTickets(){
     ? `<div class="mtk-tabs">${_tabs.map(([k,l])=>
         `<button class="mtk-tab${window._mtkTab===k?' on':''}" onclick="mtkPickTab('${k}')">${l}</button>`).join('')}</div>`
     : '';
+  let _sumBlk='';
+  if(_mph && usable.length){
+    const _tabK=window._mtkTab;
+    const _tabL=((MTK_TABS.find(([k])=>k===_tabK)||[])[1])||'票券';
+    const _isVch=_tabK==='voucher';
+    const _isVt=t=>(typeof bkIsPtVoucherType==='function') && bkIsPtVoucherType((typeMap||{})[t.ticket_type_id]);
+    const _uq=[], _seen={};
+    usable.forEach(t=>{ if(!t || _seen[t.id]) return; _seen[t.id]=1; if(!_isVch && _isVt(t)) return; _uq.push(t); });
+    const _ids={}; _uq.forEach(t=>{ _ids[t.id]=_tkNy(t)?'ny':'on'; });
+    const _tkById={}; _uq.forEach(t=>{ _tkById[t.id]=t; });
+    const _lgNet={};
+    ((_memTkData&&_memTkData.logs)||[]).forEach(l=>{
+      if(!l || !l.booking_id || !_ids[l.ticket_id]) return;
+      const k=l.booking_id+'|'+l.ticket_id;
+      if(l.action==='deduct') _lgNet[k]=(_lgNet[k]||0)+1; else if(l.action==='refund') _lgNet[k]=(_lgNet[k]||0)-1;
+    });
+    const _who=b=>{ const a=[]; if(b.member_id) a.push(String(b.member_id)); (Array.isArray(b.member_ids)?b.member_ids:[]).forEach(m=>{ if(m && a.indexOf(String(m))<0) a.push(String(m)); }); return a; };
+    let _pOn=0, _pNy=0; const _bkSeen={};
+    ((_memTkData&&_memTkData.bookings)||[]).forEach(b=>{
+      if(!b || _bkSeen[b.id]) return; _bkSeen[b.id]=1;
+      if(b.status==='cancelled' || b.sibling_of || !bkHasMember(b,SESSION.id)) return;
+      if(b.status==='checked_in'||b.status==='completed') return;
+      let tid=null;
+      if(b.ticket_id && _ids[b.ticket_id] && String(b.member_id)===String(SESSION.id)){
+        const k=b.id+'|'+b.ticket_id;
+        if(!(k in _lgNet) || _lgNet[k]>0) tid=b.ticket_id;      
+      } else if(!b.ticket_id){
+        Object.keys(_ids).some(id=>{
+          const n=_lgNet[b.id+'|'+id]||0; if(n<=0) return false;
+          const users=_who(b).filter(m=>tkUsableBy(_tkById[id],m)).length||1;
+          if(n>=users){ tid=id; return true; }
+          return false;                                          
+        });
+      }
+      if(!tid) return;
+      if(_ids[tid]==='ny') _pNy++; else _pOn++;
+    });
+    const _u=_tabK==='self'?'點':'堂';
+    const _on=_uq.filter(t=>!_tkNy(t)), _ny=_uq.filter(_tkNy);
+    const _unk=!!(_memTkData&&_memTkData.rdFail);
+    const _cnt=(list,extra)=>list.some(tkUnlimited)?'不限':(_unk?'待核對':`${list.reduce((a,t)=>a+Math.max(0,Number(t.sessions_remaining)||0),0)+(extra||0)} ${_u}`);
+    const _first=_ny.map(t=>String(t.start_date).slice(0,10)).sort()[0]||'';
+    const _md=d=>`${Number(d.slice(5,7))}/${Number(d.slice(8,10))}`;
+    _sumBlk=`<div class="mtk-sum">
+      <div class="mtk-sum-h">${escH(_tabL)}合計・只算這個分頁</div>
+      ${_on.length?`<div class="mtk-sum-main"><span class="mtk-sum-k">有效</span><b>${_on.length}</b><i>張</i>${_isVch?'':`<span class="mtk-sum-dot">・</span><span class="mtk-sum-k">剩</span><b>${_cnt(_on,_pOn).split(' ')[0]}</b><i>${_cnt(_on,_pOn).split(' ')[1]||''}</i>`}</div>`
+        :`<div class="mtk-sum-main mtk-sum-none">目前沒有已開始的${_isVch?'折扣券':'票券'}</div>`}
+      ${_ny.length?`<div class="mtk-sum-pend">待啟用：${_ny.length} 張${_isVch?'':'・'+_cnt(_ny,_pNy)}（最早 ${_md(_first)} 起）</div>`:''}
+    </div>`;
+  }
+  const _links=_mph?`<div class="mtk-links"><button type="button" onclick="openLoyalPerks()">主顧客優惠 ›</button>${(typeof tierMonthlyStopped==='function'&&tierMonthlyStopped())?'':'<button type="button" onclick="mtkTierRules()">升降級規則 ›</button>'}</div>`:'';
+  if(_mph){
+    C.innerHTML=_sumBlk+tabRow+pendCards+demoCard+
+    `${usable.length===0&&inactive.length===0&&pendCt.length===0&&!_ctDemo
+      ? '<div class="card"><div class="empty" style="padding:40px 16px;"><div class="em-t">目前沒有票券</div><div style="font-size:12.5px;color:var(--t2);margin-top:8px;line-height:1.8;">購課請洽櫃檯或您的教練，<br>完成後票券會自動出現在這裡。</div></div></div>'
+      : ''}`+
+    usable.map(t=>card(t,false)).join('')+ptBlock+memCreditEntryHTML()+memContractEntryHTML()+
+    (inactive.length>0?`<details class="mck-hist"><summary class="mck-section-label" style="cursor:pointer;list-style:none;">歷史票券（${inactive.length}）　<span style="font-size:11px;color:var(--t3);">點開查看</span></summary>${inactive.map(t=>card(t,true)).join('')}</details>`:'')+
+    _links;
+    return;
+  }
   C.innerHTML=
   (mtkV2?memTierBlockV2(tier, usable.length):memTierBlock(tier, usable.length))+
   (mtkV2?tabRow:`<div class="mtk-entry-row">${selfPtEntryHTML()}${voucherEntryHTML()}</div>`)+
