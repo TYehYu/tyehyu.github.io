@@ -19037,6 +19037,8 @@ html body .ycl-design[data-d03-calendar] .yslot-compact .yslot-c-head>.yslot-pre
   .mtk-sum-none{font-size:14.5px;color:#5C6255;}
   .mtk-sum-pend{margin-top:6px;font-size:13.5px;color:#5C6255;line-height:1.6;}
   .mck-badge.mck-badge-pend{background:#EDE8DC;color:#5C6255;}
+  .mck-v2-use b.mck-unk{font-size:15px;}
+  .mck-unk-note{margin:10px 0 4px;padding:10px 12px;border:1px dashed #C9BFA9;border-radius:8px;font-size:13.5px;line-height:1.6;color:#5C6255;background:#FBFAF6;}
   .mtk-links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:20px 0 8px;}
   .mtk-links button{min-height:44px;padding:0 6px;border:0;background:none;font:inherit;font-size:13.5px;color:#33523F;text-decoration:underline;text-underline-offset:3px;}
 }
@@ -19351,8 +19353,8 @@ async function empMergeSelf(rows){
 let sb=null;
 
 
-const APP_VERSION = '261230.0911';
-const APP_VERSION_LABEL = 'v261230.0911';
+const APP_VERSION = '261230.0940';
+const APP_VERSION_LABEL = 'v261230.0940';
 const CLOUD = !!(window.YUGYM_CONFIG && window.YUGYM_CONFIG.url && window.YUGYM_CONFIG.anonKey);
 if(CLOUD){ sb = supabase.createClient(window.YUGYM_CONFIG.url, window.YUGYM_CONFIG.anonKey); }
 
@@ -83851,13 +83853,14 @@ function renderMemTickets(){
       const _dates=_ex ? `${_st?_st.replace(/-/g,'/'):'—'} ～ ${_ex.replace(/-/g,'/')}` : fmtExpire(null,t);
       const _tag=dim?`<span class="mck-badge">${tkIsRevoked(t)?'已回收':((t.status==='expired'||(t.expire_date&&t.expire_date<today))?'已到期':'已使用完')}</span>`
                    :(soon?`<span class="mck-badge mck-badge-warn">${days} 天後到期</span>`:'');
+      const _unkC=_mph && !!(_memTkData&&_memTkData.rdFail);
       const _pendTag=(_mph && !dim && !pt && _tkNy(t))?`<span class="mck-badge mck-badge-pend">待啟用・${Number(_st.slice(5,7))}/${Number(_st.slice(8,10))} 起</span>`:'';
       return `<div class="mck-card mck-v2 mck-${color}${dim?' mck-dim':''}${pt?' mck-ptk':''}">
         ${pt?`<span class="tkwm" title="${escH(pt.who?pt.who+' 的票券':'同行')}：一起上課，不扣你的堂數">同行</span>`:''}
         <div class="mck-head">
           <div class="mck-top">
             <div class="mck-name">${tkNoTag(_sl.no)}${name}${fmt}${(!pt&&t.member_id!==SESSION.id)?`<span class="mck-badge" style="background:#f5ede0;color:#8a5e28;margin-left:6px;" title="共享票券：這張票掛在對方名下，你們共用同一個堂數池">享</span>`:''}${pt?`<span class="mck-badge mck-badge-pt" title="同行會員：一起上課，不扣你的堂數">同行</span>`:''}</div>
-            <div class="mck-v2-use" title="已銷課堂數／總堂數"><b>${usedCnt}</b><span>/${total}</span></div>
+            <div class="mck-v2-use" title="已銷課堂數／總堂數">${_unkC?'<b class="mck-unk">待核對</b>':`<b>${usedCnt}</b><span>/${total}</span>`}</div>
           </div>
           ${(()=>{ const _cid=(window._ctSignByTicket||{})[t.id];
              if(_cid) return `<button class="mck-signpad" onclick="event.stopPropagation();memSignContract('${_cid}')">
@@ -83870,7 +83873,7 @@ function renderMemTickets(){
                <span class="mck-signpad-ic">✎</span>
                <span class="mck-signpad-tx"><b>第 ${_in.n} 期要再簽一次名</b><i>簽完櫃檯才能幫你開通後面的堂數</i></span>
                <span class="mck-signpad-go">簽名 ›</span></button>`:''; })()}
-          <div class="mck-dots2 mck-dots6">${ticketTokens(t,_bksC,typeMap,usedCnt,null,SESSION.id,_sl.selfBk)}</div>
+          ${_unkC?'<div class="mck-unk-note">預約紀錄暫時讀不到，這張票的已用堂數和預約標記待核對，請稍後重新整理。</div>':`<div class="mck-dots2 mck-dots6">${ticketTokens(t,_bksC,typeMap,usedCnt,null,SESSION.id,_sl.selfBk)}</div>`}
           ${(t.installment && t.unlocked_sessions!=null && t.unlocked_sessions<total)?`<div class="mck-install">分期方案・目前開通 <b>${t.unlocked_sessions}</b> / ${total} 堂　·　部分堂數需繳下一期後開通</div>`:''}
           ${
 
