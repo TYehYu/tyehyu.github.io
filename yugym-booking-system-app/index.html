@@ -8747,7 +8747,15 @@ body.wp-dragging-on .wp-item{cursor:grabbing;}
 .role-member #bottom-nav{display:flex;}
 .role-member .content{padding-bottom:98px;}
 
-#app-screen:not(.role-coach):not(.role-admin):not(.role-member) #bottom-nav{display:none !important;}
+#app-screen:not(.role-coach):not(.role-admin):not(.role-member):not(.desk-bn) #bottom-nav{display:none !important;}
+@media (max-width:600px) and (hover:none) and (pointer:coarse),(orientation:portrait) and (max-width:1024px) and (hover:none) and (pointer:coarse),(orientation:landscape) and (max-height:520px) and (hover:none) and (pointer:coarse){
+  #app-screen.desk-bn #bottom-nav{display:flex;}
+  #app-screen.desk-bn .navbar-row{display:none;}
+  #app-screen.desk-bn .content{padding-bottom:98px;}
+  #fd-cal .mc-ev-co{font-weight:600;}
+  #app-screen.desk-bn .bn-item .bn-ic{width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:inherit;}
+  #app-screen.desk-bn .bn-item .bn-ic svg{width:23px;height:23px;}
+}
 #app-screen:not(.role-coach) #punch-fab{display:none !important;}
 
 
@@ -10621,6 +10629,98 @@ body:has(#wtl-page),body:has(.cag-wrap){overscroll-behavior-y:none;}
 
 .cag-wk-col.cag-col-mine{flex:4 1 0;}
 .cag-wk-col.cag-col-rest{flex:6 1 0;}
+
+.m-v2 .mv2cal{--mv2-text:#2E332B;--mv2-muted:#5C6255;--mv2-border:#D8D2C2;--mv2-brand:#33523F;background:#F2EFE7;color:var(--mv2-text);}
+.m-v2 .mv2cal .mv2-head{flex:none;padding:8px 12px 0;background:#F2EFE7;}
+
+.m-v2 .mv2cal .mv2-segrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start;}
+.m-v2 .mv2cal .mv2-segrow .mv2-seg{margin-bottom:0;}
+.m-v2 .mv2cal .mv2-segrow{margin-bottom:2px;}
+.m-v2 .mv2cal .mv2-head .mv2-view{margin-bottom:6px;}
+.m-v2 .mv2cal .mv2-wkmid .mv2-tag{font-size:12px;font-weight:700;color:#5C6255;background:#E9E4D6;border-radius:10px;padding:1px 8px;line-height:18px;}
+.m-v2 .mv2cal .mv2-segrow .cag-fab,body .m-v2 .mv2cal.cag-wrap .mv2-segrow .cag-fab{position:static;height:46px;min-height:44px;margin:0;padding:0 14px;border-radius:4px;box-shadow:none;}
+.m-v2 .mv2-view{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #C9C0AC;border-radius:22px;overflow:hidden;margin:0 0 8px;background:#fff;}
+.m-v2 .mv2-view button{min-height:44px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:700;color:#5C6255;cursor:pointer;}
+.m-v2 .mv2-view button.on{background:#2F4A3A;color:#fff;}
+.m-v2 .admh-sticky .mv2-view{margin:6px 8px 8px;}
+.m-v2 .mv2cal .mv2-hl{position:absolute;left:0;right:0;height:0;border-top:1px solid #DDD5C3;pointer-events:none;z-index:0;}
+.m-v2 .mv2cal .mv2-hl.half{border-top:1px dashed #E3DCCB;}
+.m-v2 .mv2cal .mv2-prep{position:absolute;border:1.5px dashed #A98A4B;border-radius:3px;background:rgba(169,138,75,.08);z-index:1;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.m-v2 .mv2cal .mv2-prep span{font-size:11px;font-weight:700;color:#7A5E24;line-height:1;white-space:nowrap;}
+.m-v2 .mv2cal .mv2-caxis .ax-half{color:transparent;}
+.m-v2 .mv2cal .mv2-caxis .ax-full em,.m-v2 .mv2cal .mv2-caxis .ax-grp em{margin-top:2px;}
+.m-v2 .mv2cal .mv2-legend{font-size:12px;line-height:1.6;color:#5C6255;padding:6px 2px 8px;}
+.m-v2 .mv2cal .mv2-endpad{height:24px;}
+.m-v2 .mv2cal .mv2-legend i{font-style:normal;display:inline-block;padding:0 4px;border-radius:3px;margin-right:2px;font-weight:800;}
+.m-v2 .mv2cal .mv2-legend .lg-full{background:#F7E4E1;color:#A22116;}
+.m-v2 .mv2cal .mv2-legend .lg-grp{background:#F6EEDC;color:#7A4E12;}
+.m-v2 .mv2cal .mv2-legend .lg-prep{border:1.5px dashed #A98A4B;color:#7A5E24;}
+.m-v2 .mv2cal .cag-body{padding:0 12px 96px;}
+.m-v2 .mv2cal .mv2-seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--mv2-brand);border-radius:4px;overflow:hidden;margin-bottom:6px;}
+.m-v2 .mv2cal .mv2-seg button{min-height:44px;border:0;background:#fff;font:inherit;font-weight:800;color:var(--mv2-brand);cursor:pointer;}
+.m-v2 .mv2cal .mv2-seg button.on{background:var(--mv2-brand);color:#fff;}
+.m-v2 .mv2cal .mv2-wkhead{display:flex;align-items:center;justify-content:space-between;min-height:44px;}
+
+
+.m-v2 .mv2cal .mv2-row1{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:2px;}
+.m-v2 .mv2cal .mv2-row1 .mv2-view,.m-v2 .mv2cal .mv2-row1 .mv2-seg{margin:0;}
+.m-v2 .mv2cal .mv2-row1 .mv2-view button{font-size:14px;padding:0 2px;white-space:nowrap;}
+.m-v2 .mv2cal .mv2-wkhead.has-fab{justify-content:flex-start;gap:0;}
+.m-v2 .mv2cal .mv2-wkhead.has-fab .mv2-wkmid{gap:6px;}
+.m-v2 .mv2cal .mv2-wkhead.has-fab .cag-fab,body .m-v2 .mv2cal.cag-wrap .mv2-wkhead .cag-fab{position:static;margin-left:auto;height:44px;min-height:44px;padding:0 12px;border-radius:4px;box-shadow:none;}
+.m-v2 .mv2cal .mv2-wkmid{display:flex;align-items:center;gap:10px;}
+.m-v2 .mv2cal .mv2-wkhead b{font-size:15px;}
+.m-v2 .mv2cal .mv2-wnav{width:44px;height:44px;border:0;background:none;font-size:22px;color:var(--mv2-muted);cursor:pointer;flex:none;}
+.m-v2 .mv2cal .mv2-backtoday{min-height:44px;padding:0 16px;border:1.5px solid var(--mv2-brand);background:#fff;color:var(--mv2-brand);border-radius:999px;font:inherit;font-weight:800;cursor:pointer;}
+.m-v2 .mv2cal .mv2-week{margin:0 0 4px;touch-action:pan-y;}
+.m-v2 .mv2cal .mv2-wdays{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.m-v2 .mv2cal .mv2-wd{min-height:52px;border:1px solid transparent;background:none;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:2px 0;font:inherit;color:var(--mv2-text);}
+.m-v2 .mv2cal .mv2-wd i{font-style:normal;font-size:12px;color:var(--mv2-muted);}
+.m-v2 .mv2cal .mv2-wd b{font-size:17px;}
+.m-v2 .mv2cal .mv2-wd em.n{min-height:16px;font-style:normal;font-size:13px;font-weight:800;line-height:16px;color:var(--mv2-muted);margin-top:1px;}
+.m-v2 .mv2cal .mv2-wd.today i,.m-v2 .mv2cal .mv2-wd.today b{color:#2F6B45;font-weight:800;}
+.m-v2 .mv2cal .mv2-wd.on{background:var(--mv2-brand);color:#fff;}
+.m-v2 .mv2cal .mv2-wd.on i,.m-v2 .mv2cal .mv2-wd.on em.n{color:#DDE6DA;}
+.m-v2 .mv2cal .mv2-wd.on b{color:#fff;}
+.m-v2 .mv2cal .mv2-vhead{display:grid;background:#F2EFE7;padding:4px 0 2px;}
+.m-v2 .mv2cal .mv2-vhead div{text-align:center;font-size:12px;font-weight:800;line-height:1.2;color:var(--mv2-text);border-bottom:2px solid var(--mv2-border);padding-bottom:3px;}
+.m-v2 .mv2cal .mv2-vhead div small{display:inline;font-size:13px;color:var(--mv2-brand);margin-left:1px;}   
+.m-v2 .mv2cal .mv2-vhead div:first-child{border-bottom:0;}
+.m-v2 .mv2cal .mv2-vhead div.unrec{color:#7A4E12;border-bottom-style:dashed;}
+.m-v2 .mv2cal .mv2-vhead div.unrec small{font-size:12px;color:#7A4E12;}
+.m-v2 .mv2cal .mv2-vhead div{white-space:nowrap;overflow:hidden;}
+.m-v2 .mv2cal .mv2-cgrid{display:grid;grid-template-columns:40px 1fr;margin-top:0;}
+.m-v2 .mv2cal .mv2-caxis div{font-size:12px;color:var(--mv2-muted);line-height:1;font-variant-numeric:tabular-nums;padding-top:2px;}
+.m-v2 .mv2cal .mv2-caxis em{display:block;font-style:normal;font-weight:800;font-size:12px;margin:6px 2px 0 0;padding:3px 0;text-align:center;border-radius:3px;}
+.m-v2 .mv2cal .mv2-caxis .ax-grp em{background:#F6EEDC;color:#7A4E12;}
+.m-v2 .mv2cal .mv2-caxis .ax-full em{background:#F7E4E1;color:#A22116;}
+.m-v2 .mv2cal .mv2-cbody{position:relative;border:1px solid var(--mv2-border);border-radius:4px;background:repeating-linear-gradient(to bottom,#FFFFFF 0 64px,#F7F4EC 64px 128px);overflow:hidden;}
+.m-v2 .mv2cal .mv2-vlines{position:absolute;inset:0;pointer-events:none;}
+.m-v2 .mv2cal .mv2-now{position:absolute;left:0;right:0;border-top:1.5px solid #d9342b;z-index:3;pointer-events:none;}
+.m-v2 .mv2cal .mv2-card{position:absolute;border:1px solid var(--mv2-border);border-left:4px solid var(--course-accent,#5C6255);background:#fff;border-radius:3px;padding:3px 2px 3px 5px;text-align:left;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;gap:2px;font:inherit;color:var(--mv2-text);z-index:2;cursor:pointer;}
+.m-v2 .mv2cal .mv2-card.other{background:#F3F1EA;cursor:default;}
+.m-v2 .mv2cal .mv2-card .mv2-gn{font-size:13px;font-weight:800;line-height:1.25;white-space:normal;word-break:break-all;overflow-wrap:anywhere;}   
+.m-v2 .mv2cal .mv2-card.other .mv2-gn{font-size:11px;letter-spacing:-.2px;}
+.m-v2 .mv2cal .mv2-gs{display:flex;gap:2px;flex-wrap:wrap;align-items:center;}
+.m-v2 .mv2cal .mv2-vc{font-size:12px;font-weight:800;color:var(--mv2-muted);}
+.m-v2 .mv2cal .mv2-stamp{font-size:11px;font-weight:800;border-radius:4px;padding:0 4px;}
+.m-v2 .mv2cal .st-done{background:#DCEBDD;color:#24412F;}
+.m-v2 .mv2cal .st-ns{background:#F7E4E1;color:#A22116;}
+.m-v2 .mv2cal .st-lv{background:#EDE6F5;color:#553481;}
+.m-v2 .mv2cal .mv2-wgrid{display:grid;grid-template-columns:28px repeat(7,minmax(0,1fr));margin-top:6px;}
+.m-v2 .mv2cal .mv2-whd{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;border:0;background:none;font:inherit;cursor:pointer;padding:0;color:inherit;}
+.m-v2 .mv2cal .mv2-whd i{font-style:normal;font-size:12px;color:var(--mv2-muted);}
+.m-v2 .mv2cal .mv2-whd b{font-size:15px;}
+.m-v2 .mv2cal .mv2-whd.today{background:var(--mv2-brand);color:#fff;border-radius:4px;}
+.m-v2 .mv2cal .mv2-whd.today i{color:#DDE6DA;}
+.m-v2 .mv2cal .mv2-waxis div{font-size:12px;color:var(--mv2-muted);line-height:1;padding-top:2px;text-align:center;font-variant-numeric:tabular-nums;}
+.m-v2 .mv2cal .mv2-wcol{position:relative;border-left:1px solid #E4DFD3;background:repeating-linear-gradient(to bottom,#FFFFFF 0 48px,#F7F4EC 48px 96px);}
+.m-v2 .mv2cal .mv2-wcol.today{background:repeating-linear-gradient(to bottom,#EEF3EA 0 48px,#E4ECDF 48px 96px);}
+.m-v2 .mv2cal .mv2-wb{position:absolute;left:0;right:0;height:46px;border:0;border-left:3px solid var(--course-accent,#5C6255);background:#fff;border-radius:2px;font:inherit;font-size:12px;font-weight:800;line-height:1.2;padding:2px;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--mv2-text);box-shadow:0 0 0 1px #D8D2C2 inset;}
+.m-v2 .mv2cal .mv2-wb small{font-size:11px;font-weight:700;color:var(--mv2-muted);}
+.m-v2 .mv2cal .mv2-wb.many{border-left-color:#5C6255;background:#EAE6DE;}
+.m-v2 .mv2cal .mv2-note{font-size:13px;color:var(--mv2-muted);margin-top:6px;}
+.m-v2 .mv2cal .mv2-card[data-lane$=" step"]:not([data-lane^="0/"]){box-shadow:-3px 0 0 #F2EFE7,0 1px 3px rgba(0,0,0,.12);}
 
 .cag-wk-col .cal-ev.cag-std{left:1px;right:1px;z-index:2;}
 
@@ -19172,8 +19272,8 @@ async function empMergeSelf(rows){
 let sb=null;
 
 
-const APP_VERSION = '261230.0035';
-const APP_VERSION_LABEL = 'v261230.0035';
+const APP_VERSION = '261230.0830';
+const APP_VERSION_LABEL = 'v261230.0830';
 const CLOUD = !!(window.YUGYM_CONFIG && window.YUGYM_CONFIG.url && window.YUGYM_CONFIG.anonKey);
 if(CLOUD){ sb = supabase.createClient(window.YUGYM_CONFIG.url, window.YUGYM_CONFIG.anonKey); }
 
@@ -21032,6 +21132,38 @@ function isMobileLayout(){
 
 
   return w<=600 || (portrait && w<=1024) || (!portrait && h<=520);
+}
+
+
+
+
+
+
+
+
+const MOBILE_V2=true;
+
+
+
+
+
+function mv2RoleOk(){ return !!(SESSION && SESSION.role==='coach'); }
+function mv2View(){ return window._mv2View==='mine' ? 'mine' : 'venue'; }
+function mv2GridOn(){ return mobileV2On() && mv2RoleOk() && mv2View()==='venue'; }
+function mv2ViewSwitchHTML(){
+  if(!mobileV2On() || !mv2RoleOk()) return '';
+  const v=mv2View();
+  const note='';   
+  return `<div class="mv2-view" role="tablist" aria-label="行事曆檢視"><button type="button" role="tab" class="${v==='mine'?'on':''}" aria-selected="${v==='mine'}" data-view="mine" onclick="mv2SetView('mine')">我的／其他</button><button type="button" role="tab" class="${v==='venue'?'on':''}" aria-selected="${v==='venue'}" data-view="venue" onclick="mv2SetView('venue')">依場地</button></div>${note}`;
+}
+function mv2SetView(v){ window._mv2View=(v==='venue')?'venue':'mine'; navTo(CUR_PAGE||'coach_calendar'); }
+function mobileV2On(){
+  if(!MOBILE_V2) return false;
+  try{
+    
+
+    return isMobileLayout() && !!(window.matchMedia && window.matchMedia('(max-width:600px) and (hover:none) and (pointer:coarse),(orientation:portrait) and (max-width:1024px) and (hover:none) and (pointer:coarse),(orientation:landscape) and (max-height:520px) and (hover:none) and (pointer:coarse)').matches);
+  }catch(_){ return false; }
 }
 function uid(p){return p+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 
@@ -23557,6 +23689,7 @@ function enterApp(){
   
 
   app.classList.toggle('coach-wide', !!(SESSION&&SESSION.role==='coach'&&!SESSION.is_manager) && !isMobileLayout());
+  app.classList.toggle('m-v2', mobileV2On());   
   app.classList.toggle('role-member', SESSION.role==='member'); app.classList.toggle('role-coach', SESSION.role==='coach'); app.classList.toggle('role-admin', SESSION.role==='admin');
   applyLogoTier(); 
   
@@ -23646,6 +23779,7 @@ function switchPreviewRole(role){
   
 
   app.classList.toggle('coach-wide', !!(SESSION&&SESSION.role==='coach'&&!SESSION.is_manager) && !isMobileLayout());
+  app.classList.toggle('m-v2', mobileV2On());   
   app.classList.toggle('role-member', SESSION.role==='member'); app.classList.toggle('role-coach', SESSION.role==='coach'); app.classList.toggle('role-admin', SESSION.role==='admin');
   applyLogoTier();
   document.getElementById('tb-role').textContent=ROLE_LABEL[SESSION.role];
@@ -24443,6 +24577,7 @@ const BN_ICONS={
   mem_notifications:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.5a6 6 0 0 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14.5 18 8.5"/><path d="M10.5 19a2 2 0 0 0 3 0"/></svg>',
   members:NAV2_ICONS.g_member,
 };
+BN_ICONS.fd_calendar=BN_ICONS.calendar; BN_ICONS.member_search=NAV2_ICONS.g_member; BN_ICONS.fd_plans=BN_ICONS.mem_tickets;
 
 const COACH_BOTTOM_NAV=[
   {key:'coach_today',   label:'首頁'},
@@ -24579,12 +24714,16 @@ async function refreshMoreNotifDot(){
     if(bnDot) bnDot.style.display=ns.length>0?'block':'none';
   }catch(_){}
 }
+const DESK_PH_MQ='(max-width:600px) and (hover:none) and (pointer:coarse),(orientation:portrait) and (max-width:1024px) and (hover:none) and (pointer:coarse),(orientation:landscape) and (max-height:520px) and (hover:none) and (pointer:coarse)';
+function deskPhOn(){ try{ return !!(SESSION && SESSION.role==='front_desk' && isMobileLayout() && window.matchMedia(DESK_PH_MQ).matches); }catch(_){ return false; } }
 function buildBottomNav(){
   const bn=document.getElementById('bottom-nav'); if(!bn) return;
   let navItems=null;
+  const _app=document.getElementById('app-screen'); const _dph=deskPhOn(); if(_app) _app.classList.toggle('desk-bn', _dph);
   if(SESSION && SESSION.role==='coach') navItems=coachBottomNavItems();   
   else if(SESSION && SESSION.role==='admin') navItems=ADMIN_BOTTOM_NAV;
   else if(SESSION && SESSION.role==='member') navItems=MEMBER_BOTTOM_NAV;
+  else if(_dph) navItems=MOBILE_FRONTDESK_NAV;
   if(!navItems){ bn.style.display='none'; bn.innerHTML=''; return; }
   bn.style.display=''; 
   bn.innerHTML=navItems.map(n=>{
@@ -39485,6 +39624,10 @@ function cagSelectDate(ds){ window._cagSelDate=ds;
 
 function cagWeekShift(dir){ cagSelectDate(heroWeekStep(window._cagSelDate||ymd(TODAY),dir)); }
 
+
+function cagFabHTML(){
+  return `<button type="button" class="cag-fab${window._cagSlotOpen?' on':''}" onclick="cagToggleSlots()" title="預約時段">${window._cagSlotOpen?'✕':'＋ 預約時段'}</button>`;
+}
 function cagToggleSlots(){
   
   const _b=document.getElementById('cag-body');
@@ -39601,6 +39744,181 @@ async function _cagRevalidate(sigBefore){
   }catch(_){}
   finally{ window._cagRevalidating=false; }
 }
+
+
+
+
+
+
+
+
+
+
+
+let _mv2CalMode='day';
+function mv2CalPick(ds){ window._cagSelDate=ds; _mv2CalMode='day'; renderCoachAgenda(); }
+function mv2CalShift(n){ const d=parseYmd(window._cagSelDate)||new Date(TODAY); d.setDate(d.getDate()+7*n); window._cagSelDate=ymd(d); renderCoachAgenda(); }
+function mv2CalToday(){ window._cagSelDate=ymd(TODAY); renderCoachAgenda(); }
+function mv2CalSetMode(m){ _mv2CalMode=(m==='week')?'week':'day'; renderCoachAgenda(); }
+function mv2CalSwipeInit(){
+  if(window._mv2SwipeOn) return; window._mv2SwipeOn=1;
+  let x0=null,y0=null;
+  document.addEventListener('pointerdown',e=>{const w=e.target.closest&&e.target.closest('#mv2wk');if(!w){x0=null;return;}x0=e.clientX;y0=e.clientY;},true);
+  document.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){window._mv2Swiped=Date.now();mv2CalShift(dx<0?1:-1);}},true);
+  document.addEventListener('click',e=>{if(window._mv2Swiped&&Date.now()-window._mv2Swiped<300&&e.target.closest&&e.target.closest('#mv2wk')){e.stopPropagation();e.preventDefault();}},true);
+}
+function mv2CoachCalHTML(o){
+  const {allBk,bookings,isMineBk,isGroupBk,memMap,coachObj,selDate,todayStr,AG_START,AG_END,HOUR_H,yOf,nowMin,addLayer}=o;
+  const VCOLS=[['multi_1','訓練架','1'],['multi_2','訓練架','2'],['multi_3','訓練架','3'],['group_1','教室','\u00a0']];
+  const vu=b=>String((b&&b.venue_unit)||'');
+  const isTm=b=>vu(b).startsWith('treadmill');      
+  const live=b=>b && b.status!=='cancelled';
+  const mon=heroWeekMonday(selDate);
+  const days=[]; for(let i=0;i<7;i++){ const d=new Date(mon); d.setDate(mon.getDate()+i); days.push(d); }
+  const dsOf=d=>ymd(d);
+  const thisWeek = ymd(heroWeekMonday(todayStr))===ymd(mon);
+  const WDS=['日','一','二','三','四','五','六'];
+  const a=days[0], z=days[6];
+  const seg=`<div class="mv2-seg" role="tablist"><button type="button" class="${_mv2CalMode==='day'?'on':''}" data-m="day" onclick="mv2CalSetMode('day')">一日</button><button type="button" class="${_mv2CalMode==='week'?'on':''}" data-m="week" onclick="mv2CalSetMode('week')">七日</button></div>`;
+  const _fab=(_mv2CalMode==='week')?'':cagFabHTML();   
+  const wkhead=`<div class="mv2-wkhead${_fab?' has-fab':''}"><button type="button" class="mv2-wnav" id="mv2Prev" aria-label="上一週" onclick="mv2CalShift(-1)">‹</button>`
+    +`<div class="mv2-wkmid"><b>${a.getMonth()+1}/${a.getDate()}–${z.getMonth()===a.getMonth()?z.getDate():(z.getMonth()+1)+'/'+z.getDate()}</b><span class="mv2-tag" id="mv2Tag">${_mv2CalMode==='week'?'本人課表':'本人堂數'}</span>${thisWeek?'':`<button type="button" class="mv2-backtoday" id="mv2Today" onclick="mv2CalToday()">回今天</button>`}</div>`
+    +`<button type="button" class="mv2-wnav" id="mv2Next" aria-label="下一週" onclick="mv2CalShift(1)">›</button>${_fab}</div>`;
+  const esc=t=>escH(t==null?'':t);
+  const coachName=cid=>{ const c=cid&&coachObj[cid]; return c?coachDisp(c):''; };
+  const coachFg=cid=>{ const c=coachTagColor(cid); return (c&&c.fg)||'#5C6255'; };
+  const stampOf=b=>{
+    if(bkIsCoachLeave(b)) return ['請假','st-lv'];
+    const k=bkStampKind(b);
+    if(k==='cancel') return ['取消','st-ns'];
+    if(k==='leave') return ['假','st-lv'];
+    if(k==='done') return ['簽','st-done'];
+    if(b.status==='no_show') return ['未','st-ns'];
+    return null;
+  };
+  let body='';
+  if(_mv2CalMode==='week'){
+    
+    const HW=48;
+    const mine=allBk.filter(b=>live(b)&&isMineBk(b)&&days.some(d=>dsOf(d)===b.date));
+    const earliest=mine.reduce((m,b)=>Math.min(m,Math.floor(timeToMin(b.start_time)/60)),9);
+    const h0=Math.max(6,Math.min(9,earliest)), h1=22;
+    let head='', cols='', axis='';
+    for(let h=h0;h<h1;h++) axis+=`<div style="height:${HW}px">${h}</div>`;
+    days.forEach(d=>{
+      const ds=dsOf(d), isT=ds===todayStr;
+      head+=`<button type="button" class="mv2-whd${isT?' today':''}" data-wd="${ds}" onclick="mv2CalPick('${ds}')"><i>${isT?'今天':WDS[d.getDay()]}</i><b>${d.getDate()}</b></button>`;
+      let c='';
+      for(let h=h0;h<h1;h++){
+        const at=mine.filter(b=>b.date===ds && Math.floor(timeToMin(b.start_time)/60)===h);
+        if(!at.length) continue;
+        const top=(h-h0)*HW+1;
+        if(at.length===1){
+          const b=at[0]; const lab=isGroupBk(b)?('團'+(Array.isArray(b.member_ids)?b.member_ids.length:'')):String(bkName(b,id=>memMap[id])||'').replace(/（.*?）/g,'').slice(0,2);
+          c+=`<button type="button" class="mv2-wb course-${bkCC(b)}" style="top:${top}px" data-bid="${esc(b.id)}" aria-label="${esc(b.start_time)} ${esc(lab)}" onclick="wtlCardClick('${esc(b.id)}',this)">${esc(lab)}</button>`;
+        }else{
+          c+=`<button type="button" class="mv2-wb many" style="top:${top}px" data-many="${ds}-${h}" aria-label="${h}:00 ${at.length} 堂，看這一天" onclick="mv2CalPick('${ds}')">${at.length}<small>堂</small></button>`;
+        }
+      }
+      cols+=`<div class="mv2-wcol${isT?' today':''}" data-col="${ds}" style="height:${(h1-h0)*HW}px">${c}</div>`;
+    });
+    body=`<div class="mv2-wgrid" id="mv2Week"><div></div>${head}<div class="mv2-waxis">${axis}</div>${cols}</div>`
+      +`<div class="mv2-note">七日只列你自己的課；同一時段兩堂以上寫「N 堂」，點了看那一天</div>`;
+    return `<div class="cag-wrap mv2cal" id="cag-wrap"><div class="mv2-head"><div class="mv2-row1">${mv2ViewSwitchHTML()}${seg}</div>${wkhead}</div><div class="cag-body" id="cag-body">${body}</div></div>`;
+  }
+  
+  const cnt=ds=>allBk.filter(b=>b.date===ds && live(b) && !isTm(b) && isMineBk(b)).length;   
+  const wdays=days.map(d=>{const ds=dsOf(d),n=cnt(ds),isT=ds===todayStr;
+    return `<button type="button" class="mv2-wd${ds===selDate?' on':''}${isT?' today':''}" data-d="${ds}" aria-label="${d.getMonth()+1}/${d.getDate()} 自己的課 ${n} 堂" onclick="mv2CalPick('${ds}')"><i>${isT?'今天':WDS[d.getDay()]}</i><b>${d.getDate()}</b><em class="n">${n||''}</em></button>`;}).join('');
+  const dateRow=`${wkhead}<div class="mv2-week" id="mv2wk"><div class="mv2-wdays" id="mv2wdays">${wdays}</div></div>`;
+  const known=new Set(VCOLS.map(v=>v[0]));
+  
+  const dayB=allBk.filter(b=>b.date===selDate && !isTm(b) && (b.status!=='cancelled' || isMineBk(b)));
+  const unrec=dayB.filter(b=>!known.has(vu(b)));
+  const cols=VCOLS.slice(); if(unrec.length) cols.push(['','場地','未記錄']);
+  const N=cols.length;
+  const idxOf=b=>{ const i=cols.findIndex(c=>c[0] && c[0]===vu(b)); return i>=0?i:(N-1); };
+  const startH=Math.floor(AG_START/60), endH=Math.ceil(AG_END/60);
+  const gridH=(endH-startH)*HOUR_H;
+  
+  const vAll=allBk.filter(b=>b.date===selDate && live(b));
+  let axis='', hl='';
+  
+
+
+  for(let h=startH;h<endH;h++) for(const hf of [0,30]){
+    const m=h*60+hf; let lab='';
+    if(m+60<=endH*60 && !(selDate<todayStr || (selDate===todayStr && (m+29)<nowMin))){
+      try{ const r=allocateVenue('私人教練', vAll, m, m+60, null); lab=r.error?'已滿':(r.toVid==='group'?'教室':''); }catch(_){}
+    }
+    const t=hf?`${h}:30`:`${h}:00`;
+    axis+=`<div style="height:${HOUR_H/2}px"${lab?` class="ax-${lab==='已滿'?'full':'grp'}${hf?' ax-half':''}" data-band="${lab}" data-at="${t}" title="${lab==='已滿'?'已滿＝無可安排整堂60分鐘教練課場地':'訓練架已滿，只剩教室'}"`:(hf?' class="ax-half"':'')}>${hf?'<span class="sr">'+t+'</span>':t}${lab?`<em aria-label="${lab==='已滿'?'已滿＝無可安排整堂60分鐘教練課場地':'只剩教室'}">${lab}</em>`:''}</div>`;
+    hl+=`<div class="mv2-hl${hf?' half':''}" style="top:${yOf(m)}px"></div>`;
+  }
+  const items=dayB.map(b=>{const s=timeToMin(b.start_time);return {b,s,e:s+(b.duration||60),i:idxOf(b)};});
+  let cards='';
+  
+
+  let preps='';
+  items.forEach(it=>{
+    const b=it.b; if(!b || b.status==='cancelled' || b.no_show===true) return;
+    const pm=Number((bkPocketNow(b)||{}).prepMin)||0; if(!pm) return;
+    if(b.date && String(b.date)<GRP_PREP_FROM) return;
+    const p0=Math.max(AG_START,it.s-pm); if(p0>=it.s) return;
+    const cw=100/N;
+    preps+=`<div class="mv2-prep" data-prep="${esc(b.id)}" style="top:${yOf(p0)+1}px;height:${Math.max(12,(it.s-p0)/60*HOUR_H-2)}px;left:calc(${it.i*cw}% + 2px);width:calc(${cw}% - 4px)" role="img" aria-label="${minToTime(p0)}–${esc(b.start_time)} 團課準備"><span>準備</span></div>`;
+  });
+  
+
+
+  items.sort((x,y)=>x.s-y.s||String(x.b.id).localeCompare(String(y.b.id)));
+  const lane=new Map();
+  Array.from({length:N},(_,c)=>items.filter(it=>it.i===c)).forEach(list=>{
+    let cl=[], end=-1;
+    const flush=()=>{ const ends=[]; cl.forEach(it=>{ let k=ends.findIndex(e=>e<=it.s); if(k<0){k=ends.length;ends.push(0);} ends[k]=it.e; it.k=k; });
+      const same=new Set(cl.map(it=>it.s)).size<cl.length; cl.forEach(it=>lane.set(it.b.id,[it.k,ends.length,same?'split':'step'])); cl=[]; };
+    list.forEach(it=>{ if(cl.length&&it.s>=end) flush(); cl.push(it); end=Math.max(end,it.e); }); if(cl.length) flush();
+  });
+  const pos=(col,ln)=>{ const [k,n,mode]=ln||[0,1,'split']; const cw=100/N;
+    if(n>1&&mode==='step'){ const off=cw*0.5*k/(n-1); return `left:calc(${col*cw+off}% + 2px);width:calc(${cw-off}% - 4px);z-index:${2+k}`; }
+    const w=cw/n; return `left:calc(${col*cw+k*w}% + 2px);width:calc(${w}% - 4px)`; };
+  items.forEach(it=>{
+    const {b}=it; const mine=isMineBk(b);
+    
+    if(!mine && b.status==='cancelled') return;
+    const ln=lane.get(b.id)||[0,1,'split'];
+    const top=yOf(it.s)+2, h=Math.max((it.e-it.s)/60*HOUR_H-4,18);
+    const cid=bkCoachId(b);
+    let name, sub='';
+    if(mine){
+      if(isGroupBk(b)){ name='團課'; const n=Array.isArray(b.member_ids)?b.member_ids.length:0; if(n) sub=`<b class="mv2-vc">${n} 人</b>`; }
+      else name=String(bkName(b,id=>memMap[id])||'課程').replace(/（.*?）/g,'');
+    }else{
+      name = cid ? `<span style="color:${coachFg(cid)}">${esc(coachName(cid))}</span>` : '自主訓練';
+    }
+    const st=mine?stampOf(b):null;
+    const tag=`<span class="mv2-gs">${sub}${st?`<span class="mv2-stamp ${st[1]}">${st[0]}</span>`:''}</span>`;
+    const style=`top:${top}px;height:${h}px;${pos(it.i,ln)}`;
+    const lab=`${esc(b.start_time)} ${mine?esc(name):esc(coachName(cid)||'自主訓練')+' 的課'}${cols[it.i]&&!cols[it.i][0]?'，場地未記錄':''}`;
+    const dl=`data-unit="${it.i}" data-lane="${ln[0]}/${ln[1]}${ln[1]>1?' '+ln[2]:''}"`;
+    cards+= mine
+      ? `<button type="button" class="mv2-card course-${bkCC(b)}" style="${style}" data-bid="${esc(b.id)}" ${dl} aria-label="${lab}" onclick="wtlCardClick('${esc(b.id)}',this)"><span class="mv2-gn">${esc(name)}</span>${tag}</button>`
+      : `<div class="mv2-card other course-${bkCC(b)}" style="${style}" data-lid="${esc(b.id)}" ${dl} aria-label="${lab}"><span class="mv2-gn">${name}</span>${tag}</div>`;
+  });
+  const lines=[]; for(let k=1;k<N;k++){ const p=(k*100/N).toFixed(3); lines.push(`transparent calc(${p}% - 1px)`,`#D8D2C2 calc(${p}% - 1px) ${p}%`,`transparent ${p}%`); }
+  const vlines=`<div class="mv2-vlines" style="background:linear-gradient(to right,${lines.join(',')})"></div>`;
+  const nowLine=(selDate===todayStr && nowMin>=AG_START && nowMin<=AG_END)?`<div class="mv2-now" style="top:${yOf(nowMin)}px"></div>`:'';
+  const vhead=`<div class="mv2-vhead" id="mv2VenueHead" style="grid-template-columns:40px repeat(${N},minmax(0,1fr))"><div></div>${cols.map(c=>`<div class="${c[0]?'':'unrec'}">${c[1]}<small>${c[2]}</small></div>`).join('')}</div>`;
+  const anyFull=/data-band="已滿"/.test(axis), anyGrp=/data-band="教室"/.test(axis);
+  
+  
+  const legend=`<div class="mv2-legend" id="mv2Legend"><b>本人堂數</b>：日期下的數字是你自己的課（主責或代課），不含別人的課和跑步機。${(anyFull||anyGrp)?'<br>左邊時間的標示照原本「這半小時開始排一堂 60 分鐘教練課」判斷：<i class="lg-full">已滿</i>＝無可安排整堂60分鐘教練課場地，<i class="lg-grp">教室</i>只剩教室。只是標示，不改能不能約。':''}${preps?'<br><i class="lg-prep">準備</i>團課開課前的準備時段。':''}</div>`;
+  body=`<div class="mv2-cgrid" id="mv2Day"><div class="mv2-caxis">${axis}</div><div class="mv2-cbody" style="height:${gridH}px">${hl}${vlines}${nowLine}${preps}${cards}${addLayer||''}</div></div>${legend}<div class="mv2-endpad"></div>`;
+  
+
+  return `<div class="cag-wrap mv2cal" id="cag-wrap"><div class="mv2-head"><div class="mv2-row1">${mv2ViewSwitchHTML()}${seg}</div>${dateRow}${vhead}</div><div class="cag-body" id="cag-body">${body}</div></div>`;
+}
 async function renderCoachAgenda(){
   const host=document.getElementById('wtl-page'); if(!host) return;
   
@@ -39633,6 +39951,14 @@ async function renderCoachAgenda(){
   const _selForRange=parseYmd(window._cagSelDate)||new Date(TODAY);
   const _rgStart=new Date(_selForRange); _rgStart.setDate(_selForRange.getDate()-3);
   const _rgEnd=new Date(_selForRange); _rgEnd.setDate(_selForRange.getDate()+3);
+  
+
+  const _mv2=!!(SESSION && SESSION.role==='coach') && mv2GridOn();
+  if(_mv2){
+    const _wm=heroWeekMonday(window._cagSelDate); const _we=new Date(_wm); _we.setDate(_wm.getDate()+6);
+    if(_wm<_rgStart) _rgStart.setTime(_wm.getTime());
+    if(_we>_rgEnd) _rgEnd.setTime(_we.getTime());
+  }
   let dayRangeBk=[],myAllBk=[];
   
 
@@ -40023,6 +40349,17 @@ async function renderCoachAgenda(){
 
   
 
+  if(_mv2){
+    host.innerHTML=mv2CoachCalHTML({allBk,bookings,isMineBk,isGroupBk,memMap,coachObj,selDate,todayStr,AG_START,AG_END,HOUR_H,yOf,nowMin,addLayer});
+    cagPositionWrap();
+    mv2CalSwipeInit();
+    const _mb=document.getElementById('cag-body');
+    if(_mb && _mv2CalMode==='day'){
+      if(window._cagHoldScroll!=null){ _mb.scrollTop=window._cagHoldScroll; window._cagHoldScroll=null; }
+      else{ const _fm=(selDate===todayStr && nowMin>=AG_START && nowMin<=AG_END) ? nowMin : 9*60; const _y=yOf(_fm)-60; if(_y>0) _mb.scrollTop=_y; }
+    }
+    return;
+  }
   host.innerHTML=`<div class="cag-wrap" id="cag-wrap">
     ${monthRow}
     ${weekRow}
@@ -40035,7 +40372,7 @@ async function renderCoachAgenda(){
         ${addLayer}
       </div>
     </div>
-    <button type="button" class="cag-fab${window._cagSlotOpen?' on':''}" onclick="cagToggleSlots()" title="預約時段">${window._cagSlotOpen?'✕':'＋ 預約時段'}</button>
+    ${cagFabHTML()}
   </div>`;
 
   
@@ -40496,6 +40833,7 @@ function handleLayoutModeChange(){
     const wide = (isDeskLike()) && !nowMobile;
     app.classList.toggle('desktop-wide', wide);
     app.classList.toggle('coach-wide', !!(SESSION.role==='coach'&&!SESSION.is_manager) && !nowMobile);
+    app.classList.toggle('m-v2', mobileV2On());
   }
   
   if(typeof buildNav==='function' && SESSION){ try{ buildNav(); }catch(_){} }
@@ -66751,7 +67089,8 @@ function renderFdMonthView(){
   if(!_fdCalMonth) _fdCalMonth={y:today.getFullYear(),m:today.getMonth()};
   if(!_fdCalSel) _fdCalSel=ymd(today);
   const {y,m}=_fdCalMonth;
-  const startDow=new Date(y,m,1).getDay();
+  const _ph=deskPhOn();
+  const startDow=_ph?((new Date(y,m,1).getDay()+6)%7):new Date(y,m,1).getDay();
   const daysInMonth=new Date(y,m+1,0).getDate();
   const todayStr=ymd(today);
   const WDH=['日','一','二','三','四','五','六'];
@@ -66783,13 +67122,14 @@ function renderFdMonthView(){
         :(b.category==='體驗'?((b.trial_name||memMap[b.member_id]||'體驗'))
         :(memMap[b.member_id]||b.trial_name||'—'));
       const coachNm=b.coach_id?(coachMap[b.coach_id]||'教練'):'—';
+      const _coH=(_ph&&b.coach_id)?`<span class="mc-ev-co" style="color:${coachInkColor(b.coach_id)};">${escH(coachNm)}</span>`:coachNm;
       const barCls=isSelf?'mc-bar-self':(bkIsGroup(b)?'mc-bar-group':(b.category==='體驗'?'mc-bar-trial':'mc-bar-pt'));
       
       return `<div class="mc-ev" data-bkp-open="${b.id}" onclick="openCourseCard('${b.id}',this)">
         <div class="mc-ev-time"><span class="mc-ev-t1">${b.start_time}</span><span class="mc-ev-t2">${end}</span></div>
         <div class="mc-ev-bar ${barCls}"></div>
         <div class="mc-ev-body"><div class="mc-ev-name">${who}</div>
-          <div class="mc-ev-cat">${b.category} · ${coachNm} · ${statusLabel(b.status)}</div></div>
+          <div class="mc-ev-cat">${b.category} · ${_coH} · ${statusLabel(b.status)}</div></div>
       </div>`;
     }).join('');
   }
@@ -66799,7 +67139,7 @@ function renderFdMonthView(){
       <div style="font-weight:600;color:var(--green);">${y} 年 ${m+1} 月</div>
       <button class="btn btn-ghost btn-sm" onclick="fdCalShiftMonth(1)">›</button>
     </div>
-    <div class="mc-wd mc-grid">${WDH.map((w,i)=>`<div class="mc-wdh${i===0||i===6?' mc-wk':''}">${w}</div>`).join('')}</div>
+    <div class="mc-wd mc-grid">${(_ph?WDH.slice(1).concat(WDH[0]):WDH).map((w,i)=>`<div class="mc-wdh${(_ph?(i>=5):(i===0||i===6))?' mc-wk':''}">${w}</div>`).join('')}</div>
     <div class="mc-grid">${cells}</div>
     <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--bd);">
       <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px;">${selLabel}</div>
@@ -76662,9 +77002,19 @@ async function coachCalV2(){
     _calDiag('coachCalV2:memberTickets-done', { ms: Math.round(performance.now()-_t0), rows: (window._allTkCache||[]).length });
   }
   if(!window._cagSelDate) window._cagSelDate=ymd(TODAY);
+  
+
+
+  if(mv2GridOn()){
+    if(_mySeq!==window._navSeqNo)return;
+    _calDays=null; window._admCalHdr='';
+    C.innerHTML=`<div id="wtl-page"></div>`;
+    await renderCoachAgenda();
+    return;
+  }
   const _nD=Number(window._admCalDays)||1;
   _t0=performance.now();
-  const _hdr=await admCalHeaderHTML();
+  const _hdr=mv2ViewSwitchHTML()+await admCalHeaderHTML();   
   _calDiag('coachCalV2:header-done', { ms: Math.round(performance.now()-_t0), nDays: _nD });
   if(_nD>1){
     _t0=performance.now();
