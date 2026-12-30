@@ -19432,8 +19432,8 @@ async function empMergeSelf(rows){
 let sb=null;
 
 
-const APP_VERSION = '261230.1010';
-const APP_VERSION_LABEL = 'v261230.1010';
+const APP_VERSION = '261230.1524';
+const APP_VERSION_LABEL = 'v261230.1524';
 const CLOUD = !!(window.YUGYM_CONFIG && window.YUGYM_CONFIG.url && window.YUGYM_CONFIG.anonKey);
 if(CLOUD){ sb = supabase.createClient(window.YUGYM_CONFIG.url, window.YUGYM_CONFIG.anonKey); }
 
@@ -83607,8 +83607,8 @@ function toggleMcCard(id){ _mcOpen[id]=!_mcOpen[id]; renderMemTickets(); }
 let _memTkData=null;
 PAGES.mem_tickets=async function(){
   memSignBannerCheck();   
-  let _mtkRdFail=false;
-  const[tickets,types,logs,bookings,contracts,_me]=await Promise.all([dbGetAll('member_tickets'),dbGetAll('ticket_types'),dbGetAll('ticket_logs').catch(()=>{ _mtkRdFail=true; return []; }),dbGetAll('bookings').catch(()=>{ _mtkRdFail=true; return []; }),dbGetAll('contracts').catch(()=>[]),dbGet('members',SESSION.id).catch(()=>null)]);
+  let _mtkRdFail=false, contractReadFailed=false;
+  const[tickets,types,logs,bookings,contracts,_me]=await Promise.all([dbGetAll('member_tickets'),dbGetAll('ticket_types'),dbGetAll('ticket_logs').catch(()=>{ _mtkRdFail=true; return []; }),dbGetAll('bookings').catch(()=>{ _mtkRdFail=true; return []; }),dbGetAll('contracts').catch(()=>{ contractReadFailed=true; return []; }),dbGet('members',SESSION.id).catch(()=>null)]);
   window._memContracts=(contracts||[]).filter(c=>c.member_id===SESSION.id);   
   window._ctByTicket=Object.fromEntries(window._memContracts.filter(c=>c.ticket_id).map(c=>[c.ticket_id,c.id]));   
   
@@ -83648,7 +83648,7 @@ PAGES.mem_tickets=async function(){
     .map(t=>{ const owner=Object.keys(t.partners).find(k=>String(t.partners[k])===_me2)||'';
       return Object.assign({}, t, {_ptWho:owner}); });
   if(partnerTks.length){ try{ await partnerDirectory(); }catch(_){} }
-  _memTkData={mine,typeMap,logs,WAL,partnerTks,bookings,tier:memTierInfo(_me,bookings,tickets),credit:creditOf(_me),rdFail:_mtkRdFail};
+  _memTkData={mine,typeMap,logs,WAL,partnerTks,bookings,tier:memTierInfo(_me,bookings,tickets),credit:creditOf(_me),rdFail:_mtkRdFail,contractReadFailed};
   renderMemTickets();
 };
 
@@ -84185,6 +84185,7 @@ async function openMemCredit(){
 
 
 function memContractEntryHTML(){
+  if(_memTkData?.contractReadFailed) return '<div class="ui-note" role="status">我的合約讀取失敗，待簽狀態未確認。請稍後重新開啟「我的票券」。</div>';
   const n=(window._memContracts||[]).length;
   if(!n) return '';
   return `<button class="mtk-self-btn" onclick="openMemContracts()">
