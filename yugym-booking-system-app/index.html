@@ -19047,6 +19047,81 @@ html body .ycl-design[data-d03-calendar] .yslot-compact .yslot-c-head>.yslot-pre
 .mck-unk-dk{margin:10px 0 4px;padding:10px 12px;border:1px dashed #C9BFA9;border-radius:8px;font-size:13.5px;line-height:1.6;color:#5C6255;background:#FBFAF6;}
 .mck-num-big.mck-unk-dk-n{font-size:18px;}
 </style>
+<style id="m-member-home-a11y-261230">
+/* 會員手機首頁：長輩與女性客群可讀性（字級、對比、可點區），只動樣式 */
+@media (max-width:600px) and (hover:none) and (pointer:coarse),(orientation:portrait) and (max-width:1024px) and (hover:none) and (pointer:coarse),(orientation:landscape) and (max-height:520px) and (hover:none) and (pointer:coarse){
+  html body.memh2-shell .memh2 .mh2-invpref-s{font-size:14px;line-height:1.6;}
+  html body.memh2-shell .memh2 .mh2-invpref-go{font-size:15px;color:#33523F;}
+  html body.memh2-shell .memh2.mh2-g1b .mh2-up .mh2-up-k{font-size:15px;}
+  html body.memh2-shell .memh2 .admh-dside span{font-size:14px;}
+  html body.memh2-shell .memh2 .mh2-kpi span{font-size:14px;}
+  html body.memh2-shell .memh2 .mh2-kpi i{font-size:14px;}
+  html body.memh2-shell .memh2.mh2-g1b .mh2-kpi-pend{font-size:14px;}
+  html body.memh2-shell .memh2 .a2-wd i{font-size:14px;}
+  html body.memh2-shell .memh2 .a2-wd{min-height:52px;}
+  html body.memh2-shell .memh2 .admh2-card .a2-l3{font-size:14px;}
+  html body.memh2-shell .memh2 .admh2-card .a2-coach{font-size:15px;}
+  html body.memh2-shell .memh2 .admh-stamp{width:26px;height:26px;font-size:14px;}
+  html body.memh2-shell .memh2-mon-nav{width:48px;height:48px;font-size:20px;background:transparent;color:#33523F;border:1px solid rgba(51,82,63,.45);}
+  /* 1. 順序：下一堂 → 接下來的課 → 大日期和堂數 → 週曆與當日課 → 發票提醒 → 月曆 */
+  html body.memh2-shell .admh.admh2.memh2.mh2-g1b{display:flex;flex-direction:column;}
+  html body.memh2-shell .memh2.mh2-g1b>.mh2-h1{order:0;}
+  html body.memh2-shell .memh2.mh2-g1b>.mh2-next{order:1;}
+  html body.memh2-shell .memh2.mh2-g1b>.mh2-up-h{order:2;}
+  html body.memh2-shell .memh2.mh2-g1b>.mh2-up-list{order:3;}
+  html body.memh2-shell .memh2.mh2-g1b>.mh2-up-list+.admh-div{order:4;}
+  html body.memh2-shell .memh2.mh2-g1b>.admh-bigrow{order:5;}
+  html body.memh2-shell .memh2.mh2-g1b>.admh-bigrow+.admh-div{order:6;}
+  html body.memh2-shell .memh2.mh2-g1b>.a2-week{order:7;}
+  html body.memh2-shell .memh2.mh2-g1b>.admh2-body{order:8;}
+  html body.memh2-shell .memh2.mh2-g1b>.mh2-invpref{order:9;margin-top:24px;margin-bottom:0;}
+  html body.memh2-shell .memh2.mh2-g1b>.memh2-mon{order:10;}
+  html body.memh2-shell .memh2.mh2-g1b>*{order:11;}
+  /* 2. 自主訓練條：收合時兩行 */
+  html body.memh2-shell #mem-selfbar.mh2-sb-ph .sbp-line{flex-wrap:wrap;white-space:normal;row-gap:0;}
+  html body.memh2-shell #mem-selfbar.mh2-sb-ph .sbp-line .sbp-ttl{font-size:18px;font-weight:800;}
+  html body.memh2-shell #mem-selfbar.mh2-sb-ph .sbp-line .sbp-big{font-size:18px;}
+  html body.memh2-shell #mem-selfbar.mh2-sb-ph .sbp-subl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  html body.memh2-shell #mem-selfbar.mh2-sb-ph{padding-top:8px;padding-bottom:8px;}
+  /* 4. 當日課卡：狀態寫成字、看詳情、收緊留白 */
+  html body.memh2-shell .memh2 .admh-stamp{width:auto;height:auto;min-height:24px;padding:2px 8px;border-radius:999px;font-size:13px;white-space:nowrap;}
+  html body.memh2-shell .memh2 .admh2-card{min-height:0;padding:12px 12px 12px 16px;}
+  html body.memh2-shell .memh2 .admh2-card .a2-more{margin-left:auto;font-size:15px;font-weight:700;white-space:nowrap;}
+  /* 6. 當日課與月曆之間不留大空白 */
+  html body.memh2-shell .memh2 .admh2-body{min-height:0;height:auto !important;}
+  html body.memh2-shell .memh2 .admh2-cards{overflow:visible;padding-bottom:0;}
+  html body.memh2-shell .memh2 .admh2-card .a2-lastrow{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;}
+  html body.memh2-shell .memh2 .admh2-card .a2-lastrow .a2-l3{margin-top:2px;}
+  /* 7. 待啟用 */
+  html body.memh2-shell .memh2.mh2-g1b .mh2-kpi-pend{display:flex;flex-wrap:wrap;justify-content:flex-end;column-gap:8px;}
+  html body.memh2-shell .memh2.mh2-g1b .mh2-kpi-pend .mh2-pend-v{white-space:nowrap;}
+
+  html body.memh2-shell .memh2-mon-wd span{font-size:14px;}
+  html body.memh2-shell .memh2-mon-d{min-height:48px;}
+  html body.memh2-shell .memh2-mon-d b{font-size:15px;}
+  html body.memh2-shell .memh2-mon-lg span{font-size:14px;}
+  html body.memh2-shell .bottom-nav .bn-item .bn-lb{font-size:14px;letter-spacing:.02em;}
+  html body.memh2-shell #mem-selfbar.mh2-sb-ph .sbp-subl{font-size:14px;}
+  html body.memh2-shell #mem-selfbar.mh2-sb-ph .sbp-book{min-height:48px;}
+  @media (max-width:359px){
+    html body.memh2-shell .memh2 .admh-bigrow{flex-wrap:wrap;row-gap:10px;}
+    html body.memh2-shell .memh2 .admh-kpis{flex:1 1 100%;min-width:0;align-items:stretch;border-left:0;padding-left:0;}
+    html body.memh2-shell .memh2 .admh-bigrow>*{border-left:0;border-right:0;}
+    html body.memh2-shell .memh2 .mh2-kpi{justify-content:flex-end;}
+    html body.memh2-shell .memh2 .mh2-kpi span{flex:1 1 auto;}
+    html body.memh2-shell .memh2 .admh2-card .a2-when{flex-wrap:wrap;row-gap:2px;}
+    html body.memh2-shell .memh2 .admh2-card .a2-coach{max-width:none;overflow:visible;}
+    html body.memh2-shell #mem-selfbar.mh2-sb-ph .sbp-line{gap:6px;}
+    html body.memh2-shell #mem-selfbar.mh2-sb-ph .sbp-line .sbp-ttl{font-size:15px;}
+    html body.memh2-shell #mem-selfbar.mh2-sb-ph .sbp-line .sbp-big{font-size:16px;}
+    html body.memh2-shell #mem-selfbar.mh2-sb-ph .sbp-line svg{width:14px;height:14px;}
+    html body.memh2-shell #mem-selfbar.mh2-sb-ph .sbp-book{padding:0 10px;min-width:56px;}
+    html body.memh2-shell .memh2.mh2-g1b .mh2-kpi-pend{justify-content:flex-start;}
+    html body.memh2-shell .memh2 .a2-wd i{font-size:13px;letter-spacing:0;}
+  }
+  html[data-yugym-theme] body.memh2-shell #app-screen .topbar .e3-icon-btn,html body.memh2-shell #app-screen .topbar .e3-icon-btn,html body.memh2-shell #app-screen .topbar .tb-acct-btn{min-width:48px;min-height:48px;}
+}
+</style>
 </head>
 <body>
 
@@ -19357,8 +19432,8 @@ async function empMergeSelf(rows){
 let sb=null;
 
 
-const APP_VERSION = '261230.1005';
-const APP_VERSION_LABEL = 'v261230.1005';
+const APP_VERSION = '261230.1010';
+const APP_VERSION_LABEL = 'v261230.1010';
 const CLOUD = !!(window.YUGYM_CONFIG && window.YUGYM_CONFIG.url && window.YUGYM_CONFIG.anonKey);
 if(CLOUD){ sb = supabase.createClient(window.YUGYM_CONFIG.url, window.YUGYM_CONFIG.anonKey); }
 
@@ -78166,7 +78241,7 @@ function memh2HTML(o){
                    ['團體課',pkF.group+_pendF.group,_unlimF.group],
                    ['自主訓練',pkF.self+_pendF.self,_unlimF.self]].filter(([,n,u])=>u||n>0);
   const kpiPend=(_g1b && _pendRows.length)
-    ? `<div class="mh2-kpi-pend">待啟用：${_pendRows.map(([l,n,u])=>`<span>${l} ${u?'不限':n+' 堂'}</span>`).join('・')}</div>` : '';
+    ? `<div class="mh2-kpi-pend"><span class="mh2-pend-k">待啟用</span><span class="mh2-pend-v">${_pendRows.map(([l,n,u])=>`<span>${l} ${u?'不限':n+' 堂'}</span>`).join('・')}</span></div>` : '';
   
 
 
@@ -78216,7 +78291,7 @@ function memh2HTML(o){
     const _lk=!!(b.pending_contract && !b.ticket_id);
     const _lkTxt=_lk?((typeof bkIsInstHold==='function'&&bkIsInstHold(b))?'待繳費':'待簽約'):'';
     const stamp=_lk?[MEMH2_LOCKIC,'admh-st-lock']
-      :(st.leave?['假','admh-st-leave']:(st.done?['簽','admh-st-done']:(b.no_show===true?['未','admh-st-ns']:null)));
+      :(st.leave?['已請假','admh-st-leave']:(st.done?['已簽到','admh-st-done']:(b.no_show===true?['未到課','admh-st-ns']:null)));
     
 
 
@@ -78237,8 +78312,8 @@ function memh2HTML(o){
 ''}
         <div class="a2-when"><span class="a2-time">${b.start_time}</span>${
           _cnm?`<span class="a2-dot">·</span><span class="a2-coach">${_cnm}</span>`:''
-          }<span class="a2-tapic">${MEMH2_TAPIC}</span></div>
-        ${_lk?`<div class="a2-l3 a2-lockl">${_lkTxt}・尚未付款，暫時不能簽到</div>`:(_tkTxt?`<div class="a2-l3">${_tkTxt}</div>`:'')}
+          }</div>
+        <div class="a2-lastrow">${_lk?`<div class="a2-l3 a2-lockl">${_lkTxt}・尚未付款，暫時不能簽到</div>`:(_tkTxt?`<div class="a2-l3">${_tkTxt}</div>`:'')}<span class="a2-more">看詳情 ›</span></div>
         ${(()=>{ const h=memh2Hint(b,st); return h?`<div class="a2-hint a2-hint-${h[1]}">${h[0]} ›</div>`:''; })()}
       </div>
       ${
@@ -78841,7 +78916,8 @@ async function memSelfBarSync(){
         _big=_canRsAny?'點數已用完，可改已約好的時段':'點數已用完';
       }
       if(_bkN) _sub.push(`已約 ${_bkN} 堂`);
-      const _sum=`<b class="sbp-big">${_big}</b>`, _subH=_sub.length?`<span class="sbp-subl">${_sub.join('・')}</span>`:'';
+      const _subC=_sub.filter(x=>x.indexOf('另尚未生效')!==0).sort((a,b)=>(b.indexOf('已約')===0)-(a.indexOf('已約')===0));
+      const _sum=`<b class="sbp-big">${_big}</b>`, _subH=_subC.length?`<span class="sbp-subl">${_subC.join('・')}</span>`:'';
       const _first=_tgt, _from=_tgt?_tgt.from:today, _fex=_tgt?_tgt.ex:'';
       const _rows=_tkI.map(x=>{
         const nm=escH(String(x.t.plan_name||(typeMap[x.t.ticket_type_id]||{}).name||'自主訓練'));
@@ -78850,7 +78926,7 @@ async function memSelfBarSync(){
       const _open=!!window._mh2SbOpen;
       el.classList.add('mh2-sb-ph');
       el.innerHTML=`<div class="sbp-top">
-          <button type="button" class="sbp-sum" aria-expanded="${_open}" onclick="memSelfBarToggle()"><b class="sbp-ttl">自主訓練</b><span class="sbp-line">${_sum}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>${_subH}</button>
+          <button type="button" class="sbp-sum" aria-expanded="${_open}" onclick="memSelfBarToggle()"><span class="sbp-line"><b class="sbp-ttl">自主訓練</b>${_sum}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>${_subH}</button>
           ${_first?`<button type="button" class="sbp-book" onclick="memh2SelfSlots('${_from}','${_fex}')">預約</button>`:''}
         </div>
         <div class="sbp-detail"${_open?'':' hidden'}>${_rows}${_row}</div>`;
