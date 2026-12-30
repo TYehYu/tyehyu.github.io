@@ -19172,8 +19172,8 @@ async function empMergeSelf(rows){
 let sb=null;
 
 
-const APP_VERSION = '261229.2113';
-const APP_VERSION_LABEL = 'v261229.2113';
+const APP_VERSION = '261230.0035';
+const APP_VERSION_LABEL = 'v261230.0035';
 const CLOUD = !!(window.YUGYM_CONFIG && window.YUGYM_CONFIG.url && window.YUGYM_CONFIG.anonKey);
 if(CLOUD){ sb = supabase.createClient(window.YUGYM_CONFIG.url, window.YUGYM_CONFIG.anonKey); }
 
@@ -24736,7 +24736,7 @@ function inkApply(){ try{ document.body.classList.toggle('ink', inkOn()); }catch
 
 
 window.addEventListener('resize', ()=>{
-  for(const c of _ashReturns.values()) if(c.view!==ashReturnView()) ashReturnEnd(c);
+  if(typeof _ashReturns!=="undefined") for(const c of _ashReturns.values()) if(c.view!==ashReturnView()) ashReturnEnd(c);
   try{ inkApply(); }catch(_){}
 });
 window.addEventListener('orientationchange', ()=>{ setTimeout(()=>{ try{ inkApply(); }catch(_){} },200); });
