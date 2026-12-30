@@ -19043,6 +19043,10 @@ html body .ycl-design[data-d03-calendar] .yslot-compact .yslot-c-head>.yslot-pre
   .mtk-links button{min-height:44px;padding:0 6px;border:0;background:none;font:inherit;font-size:13.5px;color:#33523F;text-decoration:underline;text-underline-offset:3px;}
 }
 </style>
+<style id="m-tkcard-unk-desk-261230">
+.mck-unk-dk{margin:10px 0 4px;padding:10px 12px;border:1px dashed #C9BFA9;border-radius:8px;font-size:13.5px;line-height:1.6;color:#5C6255;background:#FBFAF6;}
+.mck-num-big.mck-unk-dk-n{font-size:18px;}
+</style>
 </head>
 <body>
 
@@ -19353,8 +19357,8 @@ async function empMergeSelf(rows){
 let sb=null;
 
 
-const APP_VERSION = '261230.0940';
-const APP_VERSION_LABEL = 'v261230.0940';
+const APP_VERSION = '261230.0950';
+const APP_VERSION_LABEL = 'v261230.0950';
 const CLOUD = !!(window.YUGYM_CONFIG && window.YUGYM_CONFIG.url && window.YUGYM_CONFIG.anonKey);
 if(CLOUD){ sb = supabase.createClient(window.YUGYM_CONFIG.url, window.YUGYM_CONFIG.anonKey); }
 
@@ -83899,7 +83903,7 @@ function renderMemTickets(){
         </div>
         ${''}
         ${tkExtLineHTML(t, logs)}${tkRevokedNoteHtml(t)}
-        <div class="mck-dots2">${ticketTokens(t,_bksC,typeMap,usedCnt,null,SESSION.id,_sl.selfBk)}</div>
+        ${(_memTkData&&_memTkData.rdFail)?'<div class="mck-unk-dk">預約紀錄暫時讀不到，這張票的已用堂數和預約標記待核對，請稍後重新整理。</div>':`<div class="mck-dots2">${ticketTokens(t,_bksC,typeMap,usedCnt,null,SESSION.id,_sl.selfBk)}</div>`}
         ${(t.installment && t.unlocked_sessions!=null && t.unlocked_sessions<total)?`<div class="mck-install">分期方案・目前開通 <b>${t.unlocked_sessions}</b> / ${total} 堂　·　部分堂數需繳下一期後開通</div>`:''}
         ${
 
@@ -83908,7 +83912,7 @@ function renderMemTickets(){
 
 ''}
         <div class="mck-figures">
-          <div class="mck-num"><span class="mck-num-big">${usedCnt}</span><span class="mck-num-tot">/ ${total} 堂</span></div>
+          <div class="mck-num">${(_memTkData&&_memTkData.rdFail)?'<span class="mck-num-big mck-unk-dk-n">待核對</span>':`<span class="mck-num-big">${usedCnt}</span><span class="mck-num-tot">/ ${total} 堂</span>`}</div>
           <div class="mck-exp">${(window._ctByTicket&&window._ctByTicket[t.id])?`<button class="btn btn-ghost btn-sm" style="font-size:11px;padding:3px 10px;margin-right:8px;" onclick="openContractView('${window._ctByTicket[t.id]}')">合約</button>`:''}${t.expire_date?`${dim?'':'到期'} ${t.expire_date}`:fmtExpire(null,t)}</div>
         </div>
         ${(!t.expire_date && t.valid_days && !t.activated_at)?`<div class="mck-notyet">使用期限自<b>第一次實際簽到的課程</b>起算 ${t.valid_days} 天（含當天）；排課或取消都不會開始倒數。</div>`:''}
