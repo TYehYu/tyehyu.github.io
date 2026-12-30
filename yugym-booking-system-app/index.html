@@ -19357,8 +19357,8 @@ async function empMergeSelf(rows){
 let sb=null;
 
 
-const APP_VERSION = '261230.0950';
-const APP_VERSION_LABEL = 'v261230.0950';
+const APP_VERSION = '261230.1005';
+const APP_VERSION_LABEL = 'v261230.1005';
 const CLOUD = !!(window.YUGYM_CONFIG && window.YUGYM_CONFIG.url && window.YUGYM_CONFIG.anonKey);
 if(CLOUD){ sb = supabase.createClient(window.YUGYM_CONFIG.url, window.YUGYM_CONFIG.anonKey); }
 
@@ -83600,9 +83600,17 @@ function memTierBlock(ti, usableCount){
   const sub=usableCount?`目前持有 ${usableCount} 張有效票券`:'購課請洽櫃檯或您的教練';
   if(!ti) return `<div class="mem-tier-card"><div class="mtc-row1"><span class="mtc-sub">${sub}</span></div></div>`;
   const d=TIER_DEFS[ti.state]||TIER_DEFS.regular;
+  const _rdUnk=(typeof _memTkData!=='undefined') && !!(_memTkData&&_memTkData.rdFail);
+  const _tierUnk=_rdUnk && !ti.manual && ti.state!=='vip';
+  if(_tierUnk) return `<div class="mem-tier-card">
+    <div class="mtc-row1"><span class="tag" style="background:#EDE8DC;color:#3F4538;font-size:14px;padding:5px 12px;">等級待核對</span><span class="mtc-sub" style="font-size:13px;">${sub}</span></div>
+    <div class="mtc-status" style="font-size:14px;line-height:1.7;color:#3F4538;">預約紀錄暫時讀不到，等級和本月教練課簽到待核對，請稍後重新整理。</div>
+  </div>`;
   
   const dots=ti.now>0?Array.from({length:ti.now},()=>'<i class="mtc-dot on"></i>').join(''):'';
-  const nowLine=`<div class="mtc-month"><span>本月教練課簽到</span>${dots}<b>${ti.now} / 4 堂</b>${ti.now>=4?'<span class="mtc-okchip">本月已達標</span>':''}</div>`;
+  const nowLine=_rdUnk
+    ? `<div class="mtc-month"><span>本月教練課簽到</span><b>待核對</b><span>（預約紀錄暫時讀不到，請稍後重新整理）</span></div>`
+    : `<div class="mtc-month"><span>本月教練課簽到</span>${dots}<b>${ti.now} / 4 堂</b>${ti.now>=4?'<span class="mtc-okchip">本月已達標</span>':''}</div>`;
   
   const prog=n=>`<span class="mtc-prog"><i style="width:${Math.round(Math.min(n,3)/3*100)}%;"></i></span>`;
   let status='';
